@@ -1219,7 +1219,8 @@ ol {
 .item-day {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 352px;
+  /* image column = 352 / 1229 (Figma card content width) ≈ 32%, never narrower than 200px */
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 32%);
   gap: 32px;
   align-items: start;
   padding: 20px 20px 20px 24px;
@@ -2661,7 +2662,7 @@ ol {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
   .item-day {
-    grid-template-columns: minmax(0, 1fr) 260px;
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 38%);
   }
 }
 
