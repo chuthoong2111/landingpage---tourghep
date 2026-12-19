@@ -1832,7 +1832,7 @@ ol {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  gap: clamp(16px, 3.3vw, 64px);
+  gap: clamp(52px, 3.3vw, 64px);
   padding-inline: var(--gutter);
 }
 .bubble {
