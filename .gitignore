@@ -1,0 +1,5 @@
+# originals / archives – not needed online
+_source/
+*.zip
+# local test pages
+_test.html
