@@ -16,24 +16,14 @@
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter&family=Kanit:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter&family=Kanit:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" media="print" onload="this.media='all'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter&family=Kanit:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap"></noscript>
-    <link rel="stylesheet" href="assets/css/style.css?v=20261219c">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261219e">
 </head>
 
 <body class="is-loading">
 
-    <!-- ============ svg-animation 3d : coin-toss page loader ============ -->
+    <!-- ============ page loader : logo mark zooms out to reveal the page ============ -->
     <div class="loader" id="loader" aria-hidden="true">
-        <div class="loader__stage">
-            <div class="coin" id="loaderCoin">
-                <div class="coin__edge"></div>
-                <div class="coin__face coin__face--front" data-svg="coin"></div>
-                <div class="coin__face coin__face--back coin__face--logo">
-                    <img src="assets/svg/logo-mark.svg" width="110" height="84" alt="">
-                </div>
-            </div>
-            <div class="coin-shadow" id="loaderShadow"></div>
-        </div>
-        <p class="loader__text">Tropicana <span>Travel</span></p>
+        <div class="loader__logo" id="loaderLogo"><img src="assets/svg/logo-mark.svg" width="110" height="84" alt=""></div>
     </div>
 
     <!-- ============ HEADER ============ -->
@@ -487,85 +477,247 @@
                     <p class="enquire__sub" data-i18n="enquire.sub">— At Tropicana Travel, we create your journeys from the heart. —</p>
                 </div>
 
-                <form class="enquire-form" id="enquireForm" novalidate>
-                    <fieldset>
-                        <legend class="form-legend" data-i18n="enquire.legendTour">Your tour</legend>
-                        <div class="form-row">
-                            <label class="form-label" for="f-date" data-i18n-html="enquire.labels.departure">Departure date <em>(*)</em></label>
-                            <div class="form-fields w-half"><input class="field" id="f-date" name="date" type="date" min="2027-01-01" required></div>
+                <div class="z-2 position-relative p-4 form-booking">
+                    <div class="bg-white shadow p-4 rounded-4 col-12 fade-up">
+                        <h3 class="d-inline-flex mb-4 pb-2 border-bottom border-primary text-primary fs-5" data-i18n="enquire.tourInfo">Tour information</h3>
+                        <ul class="d-flex flex-column gap-3 px-0 px-md-3 list-unstyle container-fluid">
+                            <!-- Select tour -->
+                            <li class="row">
+                                <label class="form-label col-12 col-md-3" for="tours" data-i18n="enquire.selectTour">Select tour</label>
+                                <div class="col-12 col-md-9">
+                                    <select class="w-100 form-select" id="tourchon" type="text">
+                                        <option value="0" data-i18n="enquire.select">Select...</option>
+                                        <option value="1" selected data-i18n="enquire.tourName">Vietnam Highlights - 8 Days</option>
+                                    </select>
+                                </div>
+                            </li>
+                            <!-- adult-child-infant -->
+                            <li class="row">
+                                <label class="form-label col-12 col-md-3" for="Adultes" data-i18n="enquire.participants">Participants? <span class="text-danger">*</span></label>
+                                <div class="col-12 col-md-9">
+                                    <div class="g-2 row">
+                                        <div class="col-md-2 pt-2">
+                                            <span data-i18n="enquire.adults">Adults</span>
+                                        </div>
+                                        <div class="col-md position-relative">
+                                            <button id="btnAdultMinus" type="button" class="btn position-absolute font-bold text-primary" style="line-height:24px;font-size:30px;" onclick="changeAdults(-1)">−</button>
+                                            <input class="w-100 form-control text-center" type="number" id="txtAdult" value="2" />
+                                            <button id="btnAdultPlus" type="button" class="btn position-absolute font-bold text-primary" style="right:0; top:0;line-height:24px;font-size:30px;" onclick="changeAdults(1)">+</button>
+                                        </div>
+                                        <div class="col-md-2 pt-2">
+                                            <span data-i18n="enquire.children">Children</span>
+                                        </div>
+                                        <div class="col-md position-relative">
+                                            <button id="btnChildMinus" type="button" class="btn position-absolute font-bold text-primary" style="line-height:24px;font-size:30px;" onclick="changeChildren(-1)">−</button>
+                                            <input class="w-100 form-control text-center" type="number" id="txtChildren" value="0" readonly />
+                                            <button id="btnChildPlus" type="button" class="btn position-absolute font-bold text-primary" style="right:0; top:0;line-height:24px;font-size:30px;" onclick="changeChildren(1)">+</button>
+                                        </div>
+                                        <span class="text-danger" data-i18n="enquire.minGroup">We organize private and tailor-made tours for groups of at least 2 people.</span>
+                                    </div>
+                                    <div id="childrenAgeContainer" class="col-span-12 d-none">
+                                        <p class="text-sm font-medium mt-2 mb-1" data-i18n="enquire.ageNeeded">Age needed</p>
+                                        <div id="childrenAgeInputs" class="row"></div>
+                                    </div>
+                                </div>
+                            </li>
+                            <!-- adult ages -->
+                            <li class="row">
+                                <label class="form-label col-12 col-md-3" for="Adultes" data-i18n="enquire.adultAge">Adult age:</label>
+                                <div class="col-12 col-md-9">
+                                    <div class="form-check-inline form-check">
+                                        <input class="form-check-input cbAge" type="checkbox" id="cbAge1" name="Ages" value="< 25 years old">
+                                        <label class="form-check-label" for="cbAge1" data-i18n="enquire.ages.0">&lt; 25 years old</label>
+                                    </div>
+                                    <div class="form-check-inline form-check">
+                                        <input class="form-check-input cbAge" type="checkbox" id="cbAge2" name="Ages" value="25 - 35 years old">
+                                        <label class="form-check-label" for="cbAge2" data-i18n="enquire.ages.1">25 - 35 years old</label>
+                                    </div>
+                                    <div class="form-check-inline form-check">
+                                        <input class="form-check-input cbAge" type="checkbox" id="cbAge3" name="Ages" value="35 - 55 years old">
+                                        <label class="form-check-label" for="cbAge3" data-i18n="enquire.ages.2">35 - 55 years old</label>
+                                    </div>
+                                    <div class="form-check-inline form-check">
+                                        <input class="form-check-input cbAge" type="checkbox" id="cbAge4" name="Ages" value="55 - 65 years old">
+                                        <label class="form-check-label" for="cbAge4" data-i18n="enquire.ages.3">55 - 65 years old</label>
+                                    </div>
+                                    <div class="form-check-inline form-check">
+                                        <input class="form-check-input cbAge" type="checkbox" id="cbAge5" name="Ages" value="> 65 years old">
+                                        <label class="form-check-label" for="cbAge5" data-i18n="enquire.ages.4">&gt; 65 years old</label>
+                                    </div>
+                                </div>
+                            </li>
+                            <!-- Select jours -->
+                            <li class="row">
+                                <label class="form-label col-12 col-md-3" for="tours" data-i18n="enquire.duration">Trip duration? <span class="text-danger">*</span></label>
+                                <div class="col-12 col-md-9">
+                                    <input class="w-100 form-control" type="number" id="txtDayNumber" min="2" placeholder="days" data-i18n-attr="placeholder:enquire.days" />
+                                </div>
+                            </li>
+                            <!-- Month Year -->
+                            <li class="row">
+                                <label class="form-label col-12 col-md-3" for="month" data-i18n="enquire.departure">Departure date <span class="text-danger">*</span></label>
+                                <div class="col-12 col-md-9">
+                                    <div class="g-2 row">
+                                        <div class="col-md">
+                                            <select class="w-100 form-select" id="ddlYear" type="text" title="Année">
+                                                <option value="" data-i18n="enquire.year">Year</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md">
+                                            <select class="w-100 form-select" id="ddlMonth" type="text" title="Mois">
+                                                <option value="" data-i18n="enquire.month">Month</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <!-- Destination -->
+                            <li class="row">
+                                <label class="form-label col-12 col-md-3" for="Adultes" data-i18n="enquire.destination">Your destination <span class="text-danger">*</span></label>
+                                <div class="col-12 col-md-9">
+                                    <div class="form-check-inline form-check">
+                                        <input class="form-check-input" type="checkbox" id="cbVietnam" name="destination" value="Vietnam" />
+                                        <label class="form-check-label" for="cbVietnam" data-i18n="enquire.countries.0">Vietnam</label>
+                                    </div>
+                                    <div class="form-check-inline form-check">
+                                        <input class="form-check-input" type="checkbox" id="cbCambodia" name="destination" value="Cambodge" />
+                                        <label class="form-check-label" for="cbCambodia" data-i18n="enquire.countries.1">Cambodia</label>
+                                    </div>
+                                    <div class="form-check-inline form-check">
+                                        <input class="form-check-input" type="checkbox" id="cbLaos" name="destination" value="Laos" />
+                                        <label class="form-check-label" for="cbLaos" data-i18n="enquire.countries.2">Laos</label>
+                                    </div>
+                                    <div class="form-check-inline form-check d-none">
+                                        <input class="form-check-input" type="checkbox" id="cbThailand" name="destination" value="Thaïlande" />
+                                        <label class="form-check-label" for="cbThailand" data-i18n="enquire.countries.3">Thailand</label>
+                                    </div>
+                                </div>
+                                <span id="req8" class="col-12 text-danger d-none" data-i18n="enquire.destReq">Please select at least one destination. This field is required.</span>
+                                <span class="col-12 w-100 d-block text-start fst-italic" data-i18n-html="enquire.tip"><strong>Tip</strong>: For trips under 16 days, we recommend visiting no more than 2 countries to reduce transit time and enjoy each destination more fully.</span>
+                            </li>
+                            <!-- Hotel -->
+                            <li class="row">
+                                <label class="form-label col-12 col-md-3" for="Adultes" data-i18n="enquire.accommodation">What type(s) of accommodation would you prefer?</label>
+                                <div class="col-12 col-md-9">
+                                    <div class="form-check-inline form-check">
+                                        <input class="form-check-input" type="checkbox" id="cbHotel1" name="hotel" value="Vietnam" />
+                                        <label class="form-check-label" for="cbHotel1" data-i18n="enquire.hotels.0">3-star hotels (65 – 130 CAD)</label>
+                                    </div>
+                                    <div class="form-check-inline form-check">
+                                        <input class="form-check-input" type="checkbox" id="cbHotel2" name="hotel" value="Cambodge" />
+                                        <label class="form-check-label" for="cbHotel2" data-i18n="enquire.hotels.1">4-star hotels (130 – 200 CAD)</label>
+                                    </div>
+                                    <div class="form-check-inline form-check">
+                                        <input class="form-check-input" type="checkbox" id="cbHotel3" name="hotel" value="Laos" />
+                                        <label class="form-check-label" for="cbHotel3" data-i18n="enquire.hotels.2">5-star hotels (200 – 270 CAD)</label>
+                                    </div>
+                                </div>
+                            </li>
+                            <!-- Budget -->
+                            <li id="txtBudget" class="row">
+                                <label class="form-label col-12 col-md-3" for="Adultes" data-i18n="enquire.budget">Travel budget per person (excluding international flights) <span class="text-danger">*</span></label>
+                                <div class="col-12 col-md-9">
+                                    <div class="form-check-inline form-check">
+                                        <input class="form-check-input" type="radio" name="budget" id="inlineRadio1" value="1700" />
+                                        <label class="form-check-label" for="inlineRadio1">1700CAD – 2100CAD</label>
+                                    </div>
+                                    <div class="form-check-inline form-check">
+                                        <input class="form-check-input" type="radio" name="budget" id="inlineRadio2" value="2100" />
+                                        <label class="form-check-label" for="inlineRadio2">2100CAD – 2700CAD</label>
+                                    </div>
+                                    <div class="form-check-inline form-check">
+                                        <input class="form-check-input" type="radio" name="budget" id="inlineRadio3" value="2700" />
+                                        <label class="form-check-label" for="inlineRadio3">&gt; 2700CAD</label>
+                                    </div>
+                                </div>
+                                <span id="req6" class="col-12 text-danger d-none" data-i18n="enquire.budgetReq">Please select your budget. This field is required.</span>
+                            </li>
+                            <!-- Flight -->
+                            <li class="row">
+                                <label class="form-label col-12 col-md-3" for="Adultes" data-i18n="enquire.flights">Have you booked your international flights ?</label>
+                                <div class="col-12 col-md-9">
+                                    <div class="form-check-inline form-check">
+                                        <input class="form-check-input" type="radio" name="rdFly" id="rdFlyYes" value="1">
+                                        <label class="form-check-label" for="rdFlyYes" data-i18n="enquire.yes">Yes</label>
+                                    </div>
+                                    <div class="form-check-inline form-check">
+                                        <input class="form-check-input" type="radio" name="rdFly" id="rdFlyNo" value="0">
+                                        <label class="form-check-label" for="rdFlyNo" data-i18n="enquire.no">No</label>
+                                    </div>
+                                </div>
+                            </li>
+                            <!-- Cotent more -->
+                            <li class="row">
+                                <label class="form-label col-12 col-md-3" for="inputName" data-i18n="enquire.request">Your request</label>
+                                <div class="col-12 col-md-9">
+                                    <div class="form-floating">
+                                        <textarea class="form-control" placeholder="Please specify here all your comments, requests, or special requirements. Our travel consultants will provide you with a quotation that best meets your wishes." id="txtMoreInfo" style="height: 100px" data-i18n-attr="placeholder:enquire.requestPh"></textarea>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <h3 class="d-inline-flex my-4 pb-2 border-bottom border-primary text-primary fs-5" data-i18n="enquire.contact">Your contact details</h3>
+                        <ul class="d-flex flex-column gap-3 px-0 px-md-3 list-unstyle container-fluid">
+                            <!-- Select tour -->
+                            <li class="row">
+                                <label class="form-label col-12 col-md-3" for="tours" data-i18n="enquire.fullName">Your full name <span class="text-danger">*</span></label>
+                                <div class="col-12 col-md-9">
+                                    <div class="g-2 row">
+                                        <div class="col-md-2 col-6">
+                                            <select class="w-100 form-select" id="ddlGender" type="text" title="Nourrissons">
+                                                <option value="1" data-i18n="enquire.genders.0">Mr</option>
+                                                <option value="2" data-i18n="enquire.genders.1">Mrs</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-10">
+                                            <input class="w-100 form-control" id="txtFullName" type="text" placeholder="Your full name" data-i18n-attr="placeholder:enquire.fullNamePh" />
+                                        </div>
+                                        <input type="text" id="invisibleField" name="invisibleField" autocomplete="off" tabindex="-1" style="display:none!important;" />
+                                    </div>
+                                </div>
+                            </li>
+                            <!-- Email  -->
+                            <li class="row">
+                                <label class="form-label col-12 col-md-3" for="txtEmail" data-i18n="enquire.email">Your email address <span class="text-danger">*</span></label>
+                                <div class="col-12 col-md-9">
+                                    <input class="w-100 form-control" id="txtEmail" type="text" placeholder="Email" data-i18n-attr="placeholder:enquire.emailPh" />
+                                </div>
+                            </li>
+                            <!-- Phone -->
+                            <li class="row">
+                                <label class="form-label col-12 col-md-3" for="Adultes" data-i18n="enquire.phone">Your phone number/Whatsapp<span class="text-danger">*</span></label>
+                                <div class="col-12 col-md-9">
+                                    <div class="g-2 row">
+                                        <div class="col-md-6">
+                                            <input class="w-100 form-control" id="txtPhone" type="text" placeholder="Telephone/Whatsapp" data-i18n-attr="placeholder:enquire.phonePh" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="row">
+                                <label class="form-label col-12 col-md-3" for="Adultes" data-i18n="enquire.nationality">Nationality<span class="text-danger">*</span></label>
+                                <div class="col-12 col-md-9">
+                                    <div class="g-2 row">
+                                        <div class="col-md-6">
+                                            <select class="w-100 form-select" id="ddlNationality">
+                                                <option value="" data-i18n="enquire.select">Select...</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="my-4 text-center">
+                            <button type="button" id="btnSendLanding" class="d-inline-flex align-items-center gap-2 px-4 text-nowrap btn btn-lg fw-bold btn-primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24">
+                                    <path fill="currentColor" d="M12 2a10 10 0 0 1 10 10a10 10 0 0 1-10 10A10 10 0 0 1 2 12A10 10 0 0 1 12 2M8 7.71v3.34l7.14.95l-7.14.95v3.34L18 12z" />
+                                </svg>
+                                <span data-i18n="enquire.send">SEND</span>
+                            </button>
+                            <input type="hidden" id="hdLanguage" value="en" data-i18n-attr="value:meta.lang" />
                         </div>
-                        <div class="form-row">
-                            <span class="form-label" data-i18n-html="enquire.labels.participants">Number of participants? <em>(*)</em></span>
-                            <div class="form-fields">
-                                <select class="field" name="adults" aria-label="Adults" required data-i18n-attr="aria-label:enquire.adultsLabel">
-                                    <option value="" data-i18n="enquire.adults">Adult(s)</option>
-                                    <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option>
-                                </select>
-                                <select class="field" name="children" aria-label="Children" data-i18n-attr="aria-label:enquire.childrenLabel">
-                                    <option value="" data-i18n="enquire.children">Child(ren)</option>
-                                    <option>0</option><option>1</option><option>2</option><option>3</option><option>4+</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <span class="form-label" data-i18n-html="enquire.labels.adultAge">Adult Age</span>
-                            <div class="form-fields checks">
-                                <label class="check"><input type="checkbox" name="adult-age" value="<25"><span>&lt;25</span></label>
-                                <label class="check"><input type="checkbox" name="adult-age" value="25-35"><span>25-35</span></label>
-                                <label class="check"><input type="checkbox" name="adult-age" value="36-55"><span>36-55</span></label>
-                                <label class="check"><input type="checkbox" name="adult-age" value="55-65"><span>55-65</span></label>
-                                <label class="check"><input type="checkbox" name="adult-age" value="65+"><span>65+</span></label>
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <span class="form-label" data-i18n-html="enquire.labels.childAge">Children's Age</span>
-                            <div class="form-fields checks">
-                                <label class="check"><input type="checkbox" name="child-age" value="<2"><span>&lt;2</span></label>
-                                <label class="check"><input type="checkbox" name="child-age" value="2-9"><span>2-9</span></label>
-                                <label class="check"><input type="checkbox" name="child-age" value="10-12"><span>10-12</span></label>
-                                <label class="check"><input type="checkbox" name="child-age" value="12-16"><span>12-16</span></label>
-                                <label class="check"><input type="checkbox" name="child-age" value="16-25"><span>16-25</span></label>
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <label class="form-label" for="f-request" data-i18n-html="enquire.labels.request">Your special request</label>
-                            <div class="form-fields"><textarea class="field" id="f-request" name="request" rows="3" placeholder="Please share any comments, requests or special wishes here. Our travel consultants will send you a quote that best matches your wishes." data-i18n-attr="placeholder:enquire.requestPh"></textarea></div>
-                        </div>
-                    </fieldset>
-
-                    <fieldset>
-                        <legend class="form-legend" data-i18n="enquire.legendContact">Your Contact Details</legend>
-                        <div class="form-row">
-                            <span class="form-label" data-i18n-html="enquire.labels.fullName">Your Full Name <em>(*)</em></span>
-                            <div class="form-fields">
-                                <select class="field w-title" name="title" aria-label="Title" data-i18n-attr="aria-label:enquire.titleLabel"><option data-i18n="enquire.titles.0">Mr</option><option data-i18n="enquire.titles.1">Mrs</option><option data-i18n="enquire.titles.2">Ms</option></select>
-                                <input class="field" name="firstname" placeholder="First name" aria-label="First name" required data-i18n-attr="placeholder:enquire.firstName,aria-label:enquire.firstName">
-                                <input class="field" name="lastname" placeholder="Last name" aria-label="Last name" required data-i18n-attr="placeholder:enquire.lastName,aria-label:enquire.lastName">
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <label class="form-label" for="f-email" data-i18n-html="enquire.labels.email">Your Email Address <em>(*)</em></label>
-                            <div class="form-fields"><input class="field" id="f-email" name="email" type="email" autocomplete="email" required></div>
-                        </div>
-                        <div class="form-row">
-                            <label class="form-label" for="f-phone" data-i18n-html="enquire.labels.phone">Your telephone number/ WhatsApp <em>(*)</em></label>
-                            <div class="form-fields"><input class="field" id="f-phone" name="phone" type="tel" autocomplete="tel" required></div>
-                        </div>
-                        <div class="form-row">
-                            <label class="form-label" for="f-nation" data-i18n-html="enquire.labels.nationality">Nationality <em>(*)</em></label>
-                            <div class="form-fields w-half">
-                                <select class="field" id="f-nation" name="nationality" required>
-                                    <option value="" data-i18n="enquire.select">Select…</option>
-                                    <option data-i18n="enquire.countries.0">Australia</option><option data-i18n="enquire.countries.1">Italy</option><option data-i18n="enquire.countries.2">France</option><option data-i18n="enquire.countries.3">United Kingdom</option><option data-i18n="enquire.countries.4">United States</option><option data-i18n="enquire.countries.5">Other</option>
-                                </select>
-                            </div>
-                        </div>
-                    </fieldset>
-
-                    <p class="form-note" data-i18n-html="enquire.note"><strong>Note:</strong> You will automatically receive a confirmation email containing the information you submitted. If you do not receive it within 5 minutes, please submit your request again. Thank you!</p>
-                    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-                    <button class="btn btn--sky btn--send" type="submit" data-i18n="enquire.send">SEND <img loading="lazy" decoding="async" src="assets/svg/icon-arrow-outward.svg" width="24" height="24" alt=""></button>
-                </form>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
@@ -643,9 +795,9 @@
 
     <script src="assets/js/vendor/gsap.min.js" defer></script>
     <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
-    <script src="assets/js/svg-data.js?v=20261219c" defer></script>
-    <script src="assets/js/i18n.js?v=20261219c" defer></script>
-    <script src="assets/js/main.js?v=20261219c" defer></script>
+    <script src="assets/js/svg-data.js?v=20261219e" defer></script>
+    <script src="assets/js/i18n.js?v=20261219e" defer></script>
+    <script src="assets/js/main.js?v=20261219e" defer></script>
 </body>
 
 </html>

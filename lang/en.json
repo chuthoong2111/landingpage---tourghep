@@ -148,7 +148,21 @@
       }
     ],
     "optionsTitle": "Optional Experiences (at an additional cost):",
-    "dayLabel": "Day"
+    "dayLabel": "Day",
+    "map": {
+      "hanoi": "Hanoi",
+      "halong": "Ha Long Bay",
+      "danang": "Da Nang",
+      "hoian": "Hoi An",
+      "day12": "Day 1,2",
+      "day3": "Day 3",
+      "day4567": "Day 4,5,6,7",
+      "day8": "Day 8",
+      "laos": "LAOS",
+      "cambodia": "CAMBODIA",
+      "thailand": "THAILAND",
+      "vietnam": "VIETNAM"
+    }
   },
   "hotels": {
     "title": "HOTEL OPTION (3 STARS)",
@@ -284,45 +298,63 @@
     "title": "SEND YOUR REQUEST NOW",
     "quote": "“No question is too small, no dream is too big.”",
     "sub": "— At Tropicana Travel, we create your journeys from the heart. —",
-    "legendTour": "Your tour",
-    "legendContact": "Your Contact Details",
-    "labels": {
-      "departure": "Departure date <em>(*)</em>",
-      "participants": "Number of participants? <em>(*)</em>",
-      "adultAge": "Adult Age",
-      "childAge": "Children's Age",
-      "request": "Your special request",
-      "fullName": "Your Full Name <em>(*)</em>",
-      "email": "Your Email Address <em>(*)</em>",
-      "phone": "Your telephone number/ WhatsApp <em>(*)</em>",
-      "nationality": "Nationality <em>(*)</em>"
-    },
-    "adults": "Adult(s)",
-    "adultsLabel": "Adults",
-    "children": "Child(ren)",
-    "childrenLabel": "Children",
-    "requestPh": "Please share any comments, requests or special wishes here. Our travel consultants will send you a quote that best matches your wishes.",
-    "titleLabel": "Title",
-    "titles": [
-      "Mr",
-      "Mrs",
-      "Ms"
+    "tourInfo": "Tour information",
+    "selectTour": "Select tour",
+    "select": "Select...",
+    "tourName": "Vietnam Highlights - 8 Days",
+    "participants": "Participants?",
+    "adults": "Adults",
+    "children": "Children",
+    "minGroup": "We organize private and tailor-made tours for groups of at least 2 people.",
+    "ageNeeded": "Age needed",
+    "adultAge": "Adult age:",
+    "ages": [
+      "< 25 years old",
+      "25 - 35 years old",
+      "35 - 55 years old",
+      "55 - 65 years old",
+      "> 65 years old"
     ],
-    "firstName": "First name",
-    "lastName": "Last name",
-    "select": "Select…",
+    "duration": "Trip duration?",
+    "days": "days",
+    "departure": "Departure date",
+    "year": "Year",
+    "month": "Month",
+    "destination": "Your destination",
     "countries": [
-      "Australia",
-      "Italy",
-      "France",
-      "United Kingdom",
-      "United States",
-      "Other"
+      "Vietnam",
+      "Cambodia",
+      "Laos",
+      "Thailand"
     ],
-    "note": "<strong>Note:</strong> You will automatically receive a confirmation email containing the information you submitted. If you do not receive it within 5 minutes, please submit your request again. Thank you!",
-    "send": "SEND",
-    "ok": "Thank you! Your request has been received – our travel consultant will contact you shortly.",
-    "error": "Please complete all required fields (*)."
+    "destReq": "Please select at least one destination. This field is required.",
+    "tip": "<strong>Tip</strong>: For trips under 16 days, we recommend visiting no more than 2 countries to reduce transit time and enjoy each destination more fully.",
+    "accommodation": "What type(s) of accommodation would you prefer?",
+    "hotels": [
+      "3-star hotels (65 – 130 CAD)",
+      "4-star hotels (130 – 200 CAD)",
+      "5-star hotels (200 – 270 CAD)"
+    ],
+    "budget": "Travel budget per person (excluding international flights)",
+    "budgetReq": "Please select your budget. This field is required.",
+    "flights": "Have you booked your international flights?",
+    "yes": "Yes",
+    "no": "No",
+    "request": "Your request",
+    "requestPh": "Please specify here all your comments, requests, or special requirements. Our travel consultants will provide you with a quotation that best meets your wishes.",
+    "contact": "Your contact details",
+    "fullName": "Your full name",
+    "genders": [
+      "Mr",
+      "Mrs"
+    ],
+    "fullNamePh": "Your full name",
+    "email": "Your email address",
+    "emailPh": "Email",
+    "phone": "Your phone number/Whatsapp",
+    "phonePh": "Telephone/Whatsapp",
+    "nationality": "Nationality",
+    "send": "SEND"
   },
   "footer": {
     "about": "Tropicana Travel is a member of Emotion Vietnam Group, a premier travel and hospitality conglomerate based in Vietnam. We carry a prestigious 25-year legacy of pioneering sustainable tourism and high-end experiences across Vietnam, Cambodia, Laos, and Thailand.",

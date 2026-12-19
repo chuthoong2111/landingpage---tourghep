@@ -148,7 +148,21 @@
       }
     ],
     "optionsTitle": "Expériences optionnelles (avec supplément) :",
-    "dayLabel": "Jour"
+    "dayLabel": "Jour",
+    "map": {
+      "hanoi": "Hanoï",
+      "halong": "Baie d’Halong",
+      "danang": "Da Nang",
+      "hoian": "Hoï An",
+      "day12": "Jour 1,2",
+      "day3": "Jour 3",
+      "day4567": "Jour 4,5,6,7",
+      "day8": "Jour 8",
+      "laos": "LAOS",
+      "cambodia": "CAMBODGE",
+      "thailand": "THAÏLANDE",
+      "vietnam": "VIETNAM"
+    }
   },
   "hotels": {
     "title": "OPTION HÔTELS (3 ÉTOILES)",
@@ -284,45 +298,63 @@
     "title": "ENVOYEZ VOTRE DEMANDE",
     "quote": "« Aucune question n’est trop petite, aucun rêve n’est trop grand. »",
     "sub": "— Chez Tropicana Travel, nous créons vos voyages avec le cœur. —",
-    "legendTour": "Votre voyage",
-    "legendContact": "Vos coordonnées",
-    "labels": {
-      "departure": "Date de départ <em>(*)</em>",
-      "participants": "Nombre de participants ? <em>(*)</em>",
-      "adultAge": "Âge des adultes",
-      "childAge": "Âge des enfants",
-      "request": "Votre demande particulière",
-      "fullName": "Nom complet <em>(*)</em>",
-      "email": "Adresse e-mail <em>(*)</em>",
-      "phone": "Téléphone / WhatsApp <em>(*)</em>",
-      "nationality": "Nationalité <em>(*)</em>"
-    },
-    "adults": "Adulte(s)",
-    "adultsLabel": "Adultes",
-    "children": "Enfant(s)",
-    "childrenLabel": "Enfants",
-    "requestPh": "Merci de préciser ici tous vos commentaires, requêtes ou demandes particulières. Nos conseillers en voyage vous proposeront un devis qui répondra au mieux à vos souhaits.",
-    "titleLabel": "Civilité",
-    "titles": [
-      "M.",
-      "Mme",
-      "Mlle"
+    "tourInfo": "Informations sur le voyage",
+    "selectTour": "Choisir le circuit",
+    "select": "Sélectionner...",
+    "tourName": "Vietnam Highlights - 8 jours",
+    "participants": "Participants ?",
+    "adults": "Adultes",
+    "children": "Enfants",
+    "minGroup": "Nous organisons des circuits privés et sur mesure pour des groupes d’au moins 2 personnes.",
+    "ageNeeded": "Âge requis",
+    "adultAge": "Âge des adultes :",
+    "ages": [
+      "< 25 ans",
+      "25 - 35 ans",
+      "35 - 55 ans",
+      "55 - 65 ans",
+      "> 65 ans"
     ],
-    "firstName": "Prénom",
-    "lastName": "Nom",
-    "select": "Sélectionner…",
+    "duration": "Durée du voyage ?",
+    "days": "jours",
+    "departure": "Date de départ",
+    "year": "Année",
+    "month": "Mois",
+    "destination": "Votre destination",
     "countries": [
-      "Australie",
-      "Italie",
-      "France",
-      "Royaume-Uni",
-      "États-Unis",
-      "Autre"
+      "Vietnam",
+      "Cambodge",
+      "Laos",
+      "Thaïlande"
     ],
-    "note": "<strong>Remarque :</strong> vous recevrez automatiquement un e-mail de confirmation reprenant les informations envoyées. Si vous ne le recevez pas dans les 5 minutes, merci de renvoyer votre demande. Merci !",
-    "send": "ENVOYER",
-    "ok": "Merci ! Votre demande a bien été reçue – notre conseiller voyage vous contactera très prochainement.",
-    "error": "Merci de remplir tous les champs obligatoires (*)."
+    "destReq": "Veuillez sélectionner au moins une destination. Ce champ est obligatoire.",
+    "tip": "<strong>Conseil</strong> : pour un voyage de moins de 16 jours, nous vous recommandons de ne pas visiter plus de 2 pays afin de réduire les temps de transfert et de profiter pleinement de chaque destination.",
+    "accommodation": "Quel(s) type(s) d’hébergement préférez-vous ?",
+    "hotels": [
+      "Hôtels 3 étoiles (65 – 130 CAD)",
+      "Hôtels 4 étoiles (130 – 200 CAD)",
+      "Hôtels 5 étoiles (200 – 270 CAD)"
+    ],
+    "budget": "Budget par personne (hors vols internationaux)",
+    "budgetReq": "Veuillez sélectionner votre budget. Ce champ est obligatoire.",
+    "flights": "Avez-vous déjà réservé vos vols internationaux ?",
+    "yes": "Oui",
+    "no": "Non",
+    "request": "Votre demande",
+    "requestPh": "Merci de préciser ici tous vos commentaires, demandes ou besoins particuliers. Nos conseillers en voyage vous proposeront un devis qui répondra au mieux à vos souhaits.",
+    "contact": "Vos coordonnées",
+    "fullName": "Votre nom complet",
+    "genders": [
+      "M.",
+      "Mme"
+    ],
+    "fullNamePh": "Votre nom complet",
+    "email": "Votre adresse e-mail",
+    "emailPh": "E-mail",
+    "phone": "Votre téléphone/WhatsApp",
+    "phonePh": "Téléphone/WhatsApp",
+    "nationality": "Nationalité",
+    "send": "ENVOYER"
   },
   "footer": {
     "about": "Tropicana Travel est membre d’Emotion Vietnam Group, un groupe de premier plan dans le voyage et l’hôtellerie basé au Vietnam. Nous portons un héritage de 25 ans de tourisme durable pionnier et d’expériences haut de gamme au Vietnam, au Cambodge, au Laos et en Thaïlande.",

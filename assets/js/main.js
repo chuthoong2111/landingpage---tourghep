@@ -18,15 +18,16 @@
         const markup = SVG[el.dataset.svg];
         if (markup) el.innerHTML = markup;
     });
+    // SVG labels (map place names / days) carry data-i18n → translate them once injected
+    if (window.I18N) window.I18N.apply();
 
     if (hasGsap) gsap.registerPlugin(ScrollTrigger);
 
     /* =====================================================
-       1. LOADER – svg-animation 3d : coin toss
+       1. LOADER – logo mark only: pops in, then zooms out to reveal the page
        ===================================================== */
     const loader = $('#loader');
-    const coin = $('#loaderCoin');
-    const coinShadow = $('#loaderShadow');
+    const loaderLogo = $('#loaderLogo');
     let introPlayed = false;
 
     function finishLoading() {
@@ -37,17 +38,7 @@
 
     function runLoader() {
         const skip = /[?&]noloader\b/.test(location.search);
-        if (!loader || !hasGsap || reduceMotion || skip) { finishLoading(); return; }
-
-        // Build coin thickness: stacked edge discs along Z
-        const edge = $('.coin__edge', coin);
-        const depth = 12;
-        for (let i = 1; i < depth; i++) {
-            const e = edge.cloneNode();
-            e.style.transform = `translateZ(${i - depth / 2}px)`;
-            coin.insertBefore(e, edge);
-        }
-        edge.style.transform = `translateZ(${depth / 2 - 1}px)`;
+        if (!loader || !loaderLogo || !hasGsap || reduceMotion || skip) { finishLoading(); return; }
 
         // ready = hero image decoded + web fonts ready (capped), NOT window.load (which waits for every image)
         let loaded = false;
@@ -58,45 +49,22 @@
         const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
         Promise.race([Promise.all([heroReady, fontsReady]), new Promise((res) => setTimeout(res, 2500))])
             .then(() => { loaded = true; });
-        const minTime = 1100;
+        const minTime = 900;
         const start = performance.now();
 
-        gsap.set(coin, { transformPerspective: 900, rotationX: 0, y: 0 });
+        gsap.fromTo(loaderLogo, { scale: 0.6, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.6, ease: 'back.out(1.6)' });
 
-        const toss = () => {
-            const tl = gsap.timeline({
-                onComplete: () => {
-                    const ready = loaded && performance.now() - start > minTime;
-                    if (!ready) { toss(); return; }
-                    land();
-                }
-            });
-            tl.to(coin, { y: -150, duration: 0.55, ease: 'power2.out' }, 0)
-                .to(coin, { y: 0, duration: 0.55, ease: 'power2.in' }, 0.55)
-                .to(coin, { rotationX: '+=720', duration: 1.1, ease: 'none' }, 0)
-                .to(coinShadow, { scale: 0.45, opacity: 0.35, duration: 0.55, ease: 'power2.out' }, 0)
-                .to(coinShadow, { scale: 1, opacity: 1, duration: 0.55, ease: 'power2.in' }, 0.55);
-        };
-
-        // the toss always ends on the front face (rotationX multiple of 360);
-        // the final flip adds 180° so the coin lands - and zooms - on the LOGO face (back face).
-        const land = () => {
+        const zoomOut = () => {
             gsap.timeline({ onComplete: finishLoading })
-                .to(coin, { y: -70, rotationX: '+=180', duration: 0.45, ease: 'power2.out' })
-                .to(coin, { y: 0, duration: 0.4, ease: 'bounce.out' })
-                .to(coinShadow, { scale: 0.7, opacity: 0.6, duration: 0.45, ease: 'power2.out' }, 0)
-                .to(coinShadow, { scale: 1, opacity: 1, duration: 0.4, ease: 'power2.in' }, 0.45)
-                .to(coin, { scale: 1.2, duration: 0.45, ease: 'back.out(2)' }, '+=0.25')
-                .to(coinShadow, { opacity: 0, duration: 0.3 }, '<')
-                .to('.loader__text', { autoAlpha: 0, y: 10, duration: 0.3 }, '<')
-                .to(coin, { scale: 16, duration: 0.7, ease: 'power3.in' }, '+=0.15')
-                .to(coin, { opacity: 0, duration: 0.3, ease: 'none' }, '-=0.3')
-                .to(loader, { autoAlpha: 0, duration: 0.45 }, '-=0.35');
+                .to(loaderLogo, { scale: 0.9, duration: 0.25, ease: 'power2.out' })
+                .to(loaderLogo, { scale: 18, duration: 0.75, ease: 'power3.in' })
+                .to(loaderLogo, { autoAlpha: 0, duration: 0.3, ease: 'none' }, '-=0.3')
+                .to(loader, { autoAlpha: 0, duration: 0.45 }, '-=0.4');
         };
-
-        toss();
+        const wait = () => { if (loaded && performance.now() - start > minTime) zoomOut(); else setTimeout(wait, 100); };
+        wait();
         // Safety net
-        setTimeout(() => { if (document.body.classList.contains('is-loading')) finishLoading(); }, 7000);
+        setTimeout(() => { if (document.body.classList.contains('is-loading')) finishLoading(); }, 6000);
     }
 
     /* =====================================================
@@ -545,7 +513,6 @@
        11. plan animation zoom in
        ===================================================== */
     gsap.fromTo('.enquire__bg img', { scale: 1 }, { scale: 1.35, ease: 'none', scrollTrigger: { trigger: '.enquire', start: 'top bottom', end: 'bottom top', scrub: true } });
-    gsap.from('.enquire-form', { y: 80, autoAlpha: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.enquire-form', start: 'top 85%', once: true } });
 
     initCommon();
     runLoader();
@@ -553,7 +520,6 @@
     // re-measure once fonts & images are in
     window.addEventListener('load', () => ScrollTrigger.refresh());
     if (window.I18N) window.I18N.onChange(() => {
-        const st = $('#formStatus'); if (st) { st.textContent = ''; st.className = 'form-status'; }
         requestAnimationFrame(() => { window.dispatchEvent(new Event('resize')); ScrollTrigger.refresh(); });
     });
 
@@ -574,7 +540,6 @@
         initHotelModal();
         initReviewModal();
         initVideo();
-        initForm();
     }
 
     /* ---------- galeries-img lightbox ---------- */
@@ -714,30 +679,5 @@
         $('.lightbox__close', modal).addEventListener('click', close);
         modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) close(); });
-    }
-
-    /* ---------- enquiry form ---------- */
-    function initForm() {
-        const form = $('#enquireForm');
-        const status = $('#formStatus');
-        if (!form) return;
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            let ok = true;
-            $$('[required]', form).forEach((f) => {
-                const valid = f.checkValidity() && f.value.trim() !== '';
-                f.classList.toggle('is-invalid', !valid);
-                if (!valid) ok = false;
-            });
-            status.className = 'form-status ' + (ok ? 'is-ok' : 'is-error');
-            status.textContent = ok
-                ? t('enquire.ok', 'Thank you! Your request has been received – our travel consultant will contact you shortly.')
-                : t('enquire.error', 'Please complete all required fields (*).');
-            if (ok) form.reset();
-        });
-        form.addEventListener('input', (e) => e.target.classList.remove('is-invalid'));
-        const syncChecks = () => $$('.check input', form).forEach((i) => i.closest('.check').classList.toggle('is-checked', i.checked));
-        form.addEventListener('change', syncChecks);
-        form.addEventListener('reset', () => setTimeout(syncChecks));
     }
 })();

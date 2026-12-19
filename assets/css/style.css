@@ -202,7 +202,7 @@ ol {
 }
 
 /* =========================================================
-   LOADER – svg-animation 3d : coin toss
+   LOADER – logo mark zooms out to reveal the page
    ========================================================= */
 .loader {
   position: fixed;
@@ -210,97 +210,20 @@ ol {
   z-index: 1000;
   display: grid;
   place-items: center;
-  align-content: center;
-  gap: 28px;
   background: radial-gradient(
     120% 90% at 50% 40%,
     #0a3b63 0%,
     var(--trop1-950) 65%
   );
-  perspective: 900px;
 }
-.loader__stage {
-  position: relative;
-  width: 180px;
-  height: 300px;
-  display: grid;
-  justify-items: center;
-  align-items: end;
+.loader__logo {
+  width: clamp(96px, 9vw, 132px);
+  will-change: transform, opacity;
 }
-.coin {
-  --size: 150px;
-  --depth: 12px;
-  position: absolute;
-  bottom: 40px;
-  width: var(--size);
-  height: var(--size);
-  transform-style: preserve-3d;
-}
-.coin__face,
-.coin__edge {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-}
-.coin__face {
-  display: grid;
-  place-items: center;
-  backface-visibility: hidden;
-  background:
-    radial-gradient(
-      circle at 32% 28%,
-      rgba(255, 255, 255, 0.55),
-      transparent 42%
-    ),
-    linear-gradient(145deg, #ffb347 0%, var(--trop2-300) 45%, var(--coral) 100%);
-  box-shadow:
-    inset 0 0 0 5px rgba(255, 255, 255, 0.35),
-    inset 0 -8px 18px rgba(139, 47, 0, 0.35);
-}
-.coin__face svg {
-  width: 86%;
-  height: 86%;
-}
-.coin__face--front {
-  transform: translateZ(calc(var(--depth) / 2));
-}
-.coin__face--back {
-  transform: rotateX(180deg) translateZ(calc(var(--depth) / 2));
-}
-.coin__face--logo {
-  background:
-    radial-gradient(circle at 32% 28%, #fff 0%, rgba(255, 255, 255, 0) 45%),
-    linear-gradient(145deg, #ffffff 0%, var(--trop2-50) 60%, #ffd28a 100%);
-  box-shadow:
-    inset 0 0 0 5px var(--trop2-300),
-    inset 0 0 0 9px #fff,
-    inset 0 -8px 18px rgba(139, 47, 0, 0.25);
-}
-.coin__face--logo img {
-  width: 62%;
+.loader__logo img {
+  display: block;
+  width: 100%;
   height: auto;
-}
-.coin__edge {
-  background: #c8650f;
-  transform: translateZ(0);
-  box-shadow: 0 0 0 1px #a34f07;
-}
-/* fake thickness: stacked edges created by JS (.coin__edge clones) */
-.coin-shadow {
-  width: 110px;
-  height: 16px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.55), transparent);
-}
-.loader__text {
-  font-family: var(--f-logo);
-  font-weight: 600;
-  font-size: 22px;
-  letter-spacing: 0.08em;
-  color: var(--trop1-300);
-}
-.loader__text span {
-  color: var(--trop2-300);
 }
 
 /* =========================================================
@@ -1843,12 +1766,8 @@ ol {
   display: grid;
   place-items: center;
   padding: 24px;
-  border-radius: 50%;
-  background: linear-gradient(#36bbee, #00a2d3);
-  box-shadow:
-    0 0 0 14px #f2eee7,
-    0 0 0 15px rgba(0, 162, 211, 0.08),
-    0 20px 30px -10px rgba(0, 137, 185, 0.45);
+  /* brushed blue disc with cream rim (tropicana-travel.com/landingpage/images/text-why.png) */
+  background: url("../img/text-why.webp?v=2") center / contain no-repeat;
   color: #fff;
   font-family: var(--f-kanit);
   font-weight: 500;
@@ -2254,117 +2173,215 @@ ol {
   margin-top: -12px;
 }
 
-.enquire-form {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  align-items: center;
-  padding: clamp(24px, 3.1vw, 60px);
-  border-radius: 16px;
+/* =========================================================
+   BOOKING FORM – markup = tropicana-travel.com booking form
+   (same ids / Bootstrap class names, no Bootstrap loaded:
+    the classes it uses are styled here, scoped to .form-booking)
+   HTML + CSS only – the site's own form script binds to the ids.
+   ========================================================= */
+.form-booking {
+  --fb-line: #e2e8ec;
+  --fb-fill: #f5f8fa;
+  --fb-text: var(--neutral-900);
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+.form-booking *,
+.form-booking *::before,
+.form-booking *::after {
+  box-sizing: border-box;
+}
+.form-booking .d-none {
+  display: none !important;
+}
+
+/* card */
+.form-booking > .bg-white {
+  width: 100%;
+  padding: clamp(24px, 3.1vw, 56px);
+  border-radius: 28px;
   background: #fff;
   filter: drop-shadow(0 2px 2px #0000000a) drop-shadow(0 4px 4px #0000000a)
     drop-shadow(0 8px 8px #0000000a);
 }
-.enquire-form fieldset {
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  min-width: 0;
-}
-.enquire-form fieldset > .form-row {
-  margin-top: 16px;
-}
-.form-legend {
+
+/* section titles (h3) */
+.form-booking h3 {
   display: flex;
   align-items: center;
   gap: 16px;
   width: 100%;
+  margin: 0 0 20px;
   padding: 8px 0;
-  font-weight: 700;
-  font-size: 18px;
+  border: 0;
+  font-family: var(--f-kanit);
+  font-weight: 600;
+  font-size: 20px;
   line-height: 24px;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--trop1-500);
+  color: var(--trop1-950);
 }
-.form-legend::after {
+.form-booking h3.my-4 {
+  margin-top: 40px;
+}
+.form-booking h3::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--trop2-300);
+  box-shadow: 0 0 0 4px rgba(246, 147, 32, 0.2);
+}
+.form-booking h3::after {
   content: "";
   flex: 1;
   height: 1px;
-  background: var(--gray-100);
+  background: linear-gradient(90deg, var(--fb-line), transparent);
 }
-.form-row {
+
+/* rows: label column + fields column */
+.form-booking ul {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.form-booking ul > li.row {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
-  gap: 24px;
+  column-gap: 24px;
+  row-gap: 8px;
   align-items: center;
 }
-.form-label {
-  font-weight: 500;
-  line-height: 24px;
-  color: var(--neutral-900);
+.form-booking ul > li.row > span.col-12 {
+  grid-column: 2;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--neutral-600);
 }
-.form-label em {
-  font-style: normal;
+.form-booking ul > li.row > span.text-danger {
   color: var(--red-500);
 }
-.form-fields {
+.form-booking .form-label {
+  margin: 0;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 24px;
+  color: #3b4246;
+}
+.form-booking .text-danger {
+  color: var(--coral);
+}
+.form-booking .form-label .text-danger {
+  margin-left: 2px;
+}
+
+/* inner grid rows (participants, date, name, phone…) */
+.form-booking .g-2.row {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 12px;
 }
-.form-fields.w-half {
-  max-width: 402px;
-}
-/* ---- booking form: pill inputs (48px) ---- */
-.field {
+.form-booking .g-2.row > .col-md {
   flex: 1 1 0;
   min-width: 0;
+}
+.form-booking .g-2.row > .col-md-2.pt-2 {
+  flex: 0 0 auto;
+  font-size: 15px;
+  color: var(--neutral-600);
+}
+.form-booking .g-2.row > .col-md-2.col-6 {
+  flex: 0 0 112px;
+}
+.form-booking .g-2.row > .col-md-10 {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.form-booking .g-2.row > .col-md-6 {
+  flex: 0 1 50%;
+  min-width: 0;
+}
+.form-booking .g-2.row > span.text-danger {
+  flex: 1 0 100%;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--neutral-600);
+}
+.form-booking .g-2.row > span.text-danger::before {
+  content: "i";
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--trop1-400);
+  color: #fff;
+  font: 700 11px/1 var(--f-roboto);
+  vertical-align: -2px;
+}
+
+/* inputs / selects / textarea: 48px pills */
+.form-booking .form-control,
+.form-booking .form-select {
+  display: block;
+  width: 100%;
   height: 48px;
+  margin: 0;
   padding: 0 20px;
-  border: 1.5px solid #e2e8ec;
+  border: 1.5px solid var(--fb-line);
   border-radius: 999px;
-  background: #f5f8fa;
+  background-color: var(--fb-fill);
   font: 400 15px/1.4 var(--f-roboto);
-  color: var(--neutral-900);
+  color: var(--fb-text);
   transition:
     border-color 0.2s,
     background-color 0.2s,
     box-shadow 0.2s;
 }
-.field::placeholder {
+.form-booking .form-control::placeholder {
   color: #8f979c;
 }
-.field:hover {
+.form-booking .form-control:hover,
+.form-booking .form-select:hover {
   border-color: #c9d3d9;
 }
-.field:focus {
+.form-booking .form-control:focus,
+.form-booking .form-select:focus {
   outline: none;
   border-color: var(--trop1-400);
-  background: #fff;
+  background-color: #fff;
   box-shadow: 0 0 0 4px rgba(0, 162, 211, 0.14);
 }
-.field.is-invalid {
-  border-color: var(--red-500);
-  background: #fff5f5;
-}
-select.field {
+.form-booking .form-select {
   appearance: none;
   padding-right: 48px;
   cursor: pointer;
-  background: #f5f8fa url("../svg/icon-chevron-down.svg") right 18px center /
-    20px no-repeat;
+  background-image: url("../svg/icon-chevron-down.svg");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  background-size: 20px;
 }
-select.field:focus {
-  background-color: #fff;
+.form-booking .form-control.text-center {
+  text-align: center;
 }
-input[type="date"].field {
-  padding-right: 16px;
+.form-booking input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
 }
-input[type="date"].field::-webkit-calendar-picker-indicator {
-  opacity: 0.55;
-  cursor: pointer;
+.form-booking input[type="number"]::-webkit-inner-spin-button,
+.form-booking input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
 }
-textarea.field {
+.form-booking textarea.form-control {
   height: auto;
   min-height: 120px;
   padding: 14px 20px;
@@ -2372,29 +2389,87 @@ textarea.field {
   resize: vertical;
   line-height: 1.6;
 }
-.field.w-title {
-  flex: 0 0 112px;
+
+/* − / + steppers sitting inside the pill */
+.form-booking .position-relative {
+  position: relative;
+}
+.form-booking .position-relative > .btn.position-absolute {
+  position: absolute;
+  z-index: 1;
+  top: 4px !important;
+  left: 4px;
+  right: auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0 0 3px;
+  border: 1.5px solid var(--fb-line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--trop1-400);
+  font-family: var(--f-roboto);
+  font-weight: 500;
+  cursor: pointer;
+  transform: none;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+.form-booking .position-relative > .btn.position-absolute[style*="right"] {
+  left: auto;
+  right: 4px !important;
+}
+.form-booking .position-relative > .btn.position-absolute:hover {
+  border-color: var(--trop1-400);
+  background: var(--trop1-400);
+  color: #fff;
+  transform: none;
+}
+.form-booking .position-relative > .btn.position-absolute:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.form-booking .position-relative > .form-control {
+  padding-inline: 52px;
 }
 
-/* ---- age groups: chips ---- */
-.checks {
-  flex-wrap: wrap;
-  gap: 10px;
-  min-height: 48px;
-  align-items: center;
-}
-.check {
+/* checkbox / radio groups: chips */
+.form-booking .col-md-9 > .form-check {
   position: relative;
   display: inline-flex;
+  margin: 0 8px 10px 0;
+  vertical-align: top;
+}
+.form-booking .form-check-input {
+  appearance: none;
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0;
+  border: 1.5px solid #c9d3d9;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+.form-booking .form-check-label {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 42px;
-  padding: 0 18px 0 12px;
-  border: 1.5px solid #e2e8ec;
+  min-height: 42px;
+  padding: 8px 18px 8px 40px;
+  border: 1.5px solid var(--fb-line);
   border-radius: 999px;
   background: #fff;
-  font: 500 14px/1 var(--f-roboto);
-  color: var(--neutral-900);
+  font: 500 14px/1.3 var(--f-roboto);
+  color: var(--fb-text);
   cursor: pointer;
   user-select: none;
   transition:
@@ -2404,101 +2479,100 @@ textarea.field {
     box-shadow 0.2s,
     transform 0.2s;
 }
-.check:hover {
+.form-booking .form-check:hover .form-check-label {
   border-color: var(--trop1-400);
   transform: translateY(-1px);
 }
-.check input {
-  appearance: none;
-  flex: 0 0 auto;
-  width: 20px;
-  height: 20px;
-  margin: 0;
-  border: 1.5px solid #c9d3d9;
-  border-radius: 50%;
-  background: #fff;
-  cursor: pointer;
-  transition:
-    background-color 0.2s,
-    border-color 0.2s;
+.form-booking .form-check:hover .form-check-input {
+  transform: translateY(-1px);
 }
-.check input:focus-visible {
+.form-booking .form-check-input:focus-visible + .form-check-label {
   outline: 2px solid var(--trop1-400);
   outline-offset: 3px;
 }
-.check.is-checked,
-.check:has(input:checked) {
+.form-booking .form-check-input:checked + .form-check-label {
   background: var(--trop1-400);
   border-color: var(--trop1-400);
   color: #fff;
   box-shadow: 0 6px 16px -8px rgba(0, 137, 185, 0.8);
 }
-.check input:checked {
+.form-booking .form-check-input:checked {
   border-color: #fff;
   background: #fff
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-6.5' fill='none' stroke='%2300a2d3' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     center / 14px no-repeat;
 }
+.form-booking .form-check-input[type="radio"]:checked {
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 4px #fff,
+    inset 0 0 0 10px var(--trop1-400);
+}
+.form-booking .fst-italic {
+  font-style: italic;
+}
+.form-booking .fst-italic strong {
+  font-style: normal;
+  color: var(--trop2-400);
+}
 
-/* ---- form frame, legends, labels, submit ---- */
-.enquire-form {
-  border-radius: 28px;
-  gap: 36px;
+/* submit */
+.form-booking .my-4.text-center {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0 0;
 }
-.enquire-form fieldset > .form-row {
-  margin-top: 20px;
-}
-.form-legend {
-  font-family: var(--f-kanit);
-  font-weight: 600;
-  font-size: 20px;
-  letter-spacing: 0.04em;
-  color: var(--trop1-950);
-}
-.form-legend::before {
-  content: "";
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--trop2-300);
-  box-shadow: 0 0 0 4px rgba(246, 147, 32, 0.2);
-}
-.form-legend::after {
-  background: linear-gradient(90deg, #e2e8ec, transparent);
-}
-.form-label {
-  font-size: 15px;
-  color: #3b4246;
-}
-.form-label em {
-  color: var(--coral);
-}
-.btn--send {
+.form-booking #btnSendLanding {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   height: 56px;
   padding: 0 36px;
+  border: 0;
   border-radius: 999px;
+  background: var(--trop1-400);
+  color: #fff;
+  font-family: var(--f-kanit);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  cursor: pointer;
   box-shadow: 0 12px 28px -12px rgba(0, 137, 185, 0.8);
+  transition:
+    background-color 0.25s,
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.form-booking #btnSendLanding:hover {
+  background: var(--trop1-500);
+  transform: translateY(-2px);
+}
+.form-booking #btnSendLanding svg {
+  width: 26px;
+  height: 26px;
 }
 
-.form-note {
-  text-align: center;
-  color: var(--trop2-400);
-  line-height: 24px;
+@media (max-width: 900px) {
+  .form-booking ul > li.row {
+    grid-template-columns: 1fr;
+  }
+  .form-booking ul > li.row > span.col-12 {
+    grid-column: 1;
+  }
+  .form-booking .g-2.row > .col-md-6 {
+    flex-basis: 100%;
+  }
 }
-.form-status {
-  min-height: 0;
-  font-weight: 600;
-  text-align: center;
-}
-.form-status.is-ok {
-  color: var(--success-600);
-}
-.form-status.is-error {
-  color: var(--error-600);
-}
-.btn--send img {
-  width: 24px;
-  height: 24px;
+@media (max-width: 560px) {
+  .form-booking .g-2.row > .col-md {
+    flex-basis: calc(100% - 90px);
+  }
+  .form-booking .g-2.row > .col-md-2.pt-2 {
+    flex-basis: 70px;
+  }
+  .form-booking .g-2.row > .col-md-2.col-6 {
+    flex-basis: 96px;
+  }
 }
 
 /* =========================================================
@@ -2793,10 +2867,6 @@ textarea.field {
   .services {
     padding: 24px 20px;
   }
-  .form-row {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
   .footer__top,
   .footer__mid {
     grid-template-columns: 1fr;
@@ -2888,15 +2958,6 @@ textarea.field {
 @media (max-width: 480px) {
   .hero__badges img {
     width: 48px;
-  }
-  .field.w-title {
-    flex-basis: 80px;
-  }
-  .form-fields {
-    flex-wrap: wrap;
-  }
-  .form-fields .field:not(.w-title) {
-    flex-basis: 140px;
   }
   .bubble {
     width: 140px;
