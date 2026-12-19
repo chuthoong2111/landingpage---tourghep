@@ -2436,6 +2436,16 @@ ol {
 .form-booking .position-relative > .form-control {
   padding-inline: 52px;
 }
+/* narrower Adults / Children steppers + gap between groups */
+@media (min-width: 768px) {
+  .form-booking .participants-stepper {
+    flex: 0 0 auto;
+    width: 180px;
+  }
+  .form-booking .participants-children-label {
+    padding-left: 32px;
+  }
+}
 
 /* checkbox / radio groups: chips */
 .form-booking .col-md-9 > .form-check {
