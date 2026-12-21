@@ -593,7 +593,7 @@
     function initHotelModal() {
         // content (city, name, address, description, features) comes from lang/<code>.json → hotels.items.<id>
         // NOTE: address / description are placeholder copy – replace them with the official hotel information in the JSON files.
-        const IMAGES = { hanoi: 'assets/img/hotel-1.webp', halong: 'assets/img/hotel-2.webp', hoian: 'assets/img/hotel-3.webp' };
+        const IMAGES = { hanoi: 'assets/img/hotel-1.jpg', halong: 'assets/img/hotel-2.jpg', hoian: 'assets/img/hotel-3.jpg' };
         const dlg = $('#hotelModal');
         if (!dlg) return;
         const fill = (id, h) => {

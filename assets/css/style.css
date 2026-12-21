@@ -1735,7 +1735,7 @@ ol {
   place-items: center;
   padding: 24px;
   /* brushed blue disc with cream rim (tropicana-travel.com/landingpage/images/text-why.png) */
-  background: url("../img/text-why.webp?v=2") center / contain no-repeat;
+  background: url("../img/text-why.png?v=2") center / contain no-repeat;
   color: #fff;
   font-family: var(--f-kanit);
   font-weight: 500;

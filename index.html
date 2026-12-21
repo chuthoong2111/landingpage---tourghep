@@ -12,9 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- LCP image: start downloading before CSS/JS are parsed -->
-    <link rel="preload" as="image" href="assets/img/hero-bg-1440.webp"
-        imagesrcset="assets/img/hero-bg-640.webp 640w, assets/img/hero-bg-960.webp 960w, assets/img/hero-bg-1440.webp 1440w, assets/img/hero-bg.webp 1920w"
-        imagesizes="(max-width: 768px) 180vw, 100vw" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/img/hero-bg.jpg" fetchpriority="high">
     <!-- fonts load without blocking the first paint (font-display: swap) -->
     <link rel="preload" as="style"
         href="https://fonts.googleapis.com/css2?family=Inter&family=Kanit:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap">
@@ -25,7 +23,7 @@
         <link rel="stylesheet"
             href="https://fonts.googleapis.com/css2?family=Inter&family=Kanit:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap">
     </noscript>
-    <link rel="stylesheet" href="assets/css/style.css?v=20261221c">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261221d">
 </head>
 
 <body class="is-loading">
@@ -75,9 +73,7 @@
 
         <!-- ============ HERO ============ -->
         <section class="hero" id="overview">
-            <img class="hero__bg" src="assets/img/hero-bg-1440.webp"
-                srcset="assets/img/hero-bg-640.webp 640w, assets/img/hero-bg-960.webp 960w, assets/img/hero-bg-1440.webp 1440w, assets/img/hero-bg.webp 1920w"
-                sizes="(max-width: 768px) 180vw, 100vw" width="1920" height="1200"
+            <img class="hero__bg" src="assets/img/hero-bg.jpg" width="1920" height="1200"
                 alt="Limestone karsts of Ha Long Bay, Vietnam" fetchpriority="high" decoding="async"
                 data-i18n-attr="alt:hero.imageAlt">
 
@@ -91,9 +87,9 @@
                     </h1>
                 </div>
                 <ul class="hero__badges" aria-label="Awards" data-i18n-attr="aria-label:hero.awards">
-                    <li><img src="assets/img/badge-1.webp" width="80" height="80" alt="Tripadvisor"></li>
-                    <li><img src="assets/img/badge-2.webp" width="80" height="80" alt="Trustpilot"></li>
-                    <li><img src="assets/img/badge-3.webp" width="80" height="80" alt="Google reviews"></li>
+                    <li><img src="assets/img/badge-1.jpg" width="80" height="80" alt="Tripadvisor"></li>
+                    <li><img src="assets/img/badge-2.jpg" width="80" height="80" alt="Trustpilot"></li>
+                    <li><img src="assets/img/badge-3.jpg" width="80" height="80" alt="Google reviews"></li>
                 </ul>
             </div>
         </section>
@@ -109,9 +105,7 @@
                 <div class="intro__main">
                     <div class="intro__left">
                     <div class="intro__media">
-                        <img src="assets/img/video-thumb.webp"
-                            srcset="assets/img/video-thumb-640.webp 640w, assets/img/video-thumb.webp 1280w"
-                            sizes="(max-width: 1100px) 100vw, 800px" width="1280" height="720"
+                        <img src="assets/img/video-thumb.jpg" width="1280" height="720"
                             alt="Tropicana Travel – Vietnam video" loading="lazy" data-i18n-attr="alt:intro.videoAlt">
                         <button class="play-btn" type="button" aria-label="Play video"
                             data-video="https://youtu.be/NKCAoOqvpJg" data-i18n-attr="aria-label:common.playVideo">
@@ -166,25 +160,19 @@
         <section class="highlights">
             <h2 class="section-title c-sky" data-i18n="highlights.title">TOUR HIGHLIGHTS</h2>
             <div class="galeries-img" id="gallery">
-                <button class="gallery-card" type="button" data-full="assets/img/gallery-1-full.webp"
+                <button class="gallery-card" type="button" data-full="assets/img/gallery-1.jpg"
                     data-caption="Discover Hanoi" data-i18n-attr="data-caption:highlights.items.0">
-                    <img src="assets/img/gallery-1.webp"
-                        srcset="assets/img/gallery-1-420.webp 420w, assets/img/gallery-1.webp 720w"
-                        sizes="(max-width: 768px) 100vw, 33vw" alt="" loading="lazy">
+                    <img src="assets/img/gallery-1.jpg" alt="" loading="lazy">
                     <span class="card-label" data-i18n="highlights.items.0">Discover Hanoi</span>
                 </button>
-                <button class="gallery-card" type="button" data-full="assets/img/gallery-2-full.webp"
+                <button class="gallery-card" type="button" data-full="assets/img/gallery-2.jpg"
                     data-caption="Cruise in Bai Tu Long Bay" data-i18n-attr="data-caption:highlights.items.1">
-                    <img src="assets/img/gallery-2.webp"
-                        srcset="assets/img/gallery-2-420.webp 420w, assets/img/gallery-2.webp 720w"
-                        sizes="(max-width: 768px) 100vw, 33vw" alt="" loading="lazy">
+                    <img src="assets/img/gallery-2.jpg" alt="" loading="lazy">
                     <span class="card-label" data-i18n="highlights.items.1">Cruise in Bai Tu Long Bay</span>
                 </button>
-                <button class="gallery-card" type="button" data-full="assets/img/gallery-3-full.webp"
+                <button class="gallery-card" type="button" data-full="assets/img/gallery-3.jpg"
                     data-caption="Hoi An Old Town" data-i18n-attr="data-caption:highlights.items.2">
-                    <img src="assets/img/gallery-3.webp"
-                        srcset="assets/img/gallery-3-420.webp 420w, assets/img/gallery-3.webp 720w"
-                        sizes="(max-width: 768px) 100vw, 33vw" alt="" loading="lazy">
+                    <img src="assets/img/gallery-3.jpg" alt="" loading="lazy">
                     <span class="card-label" data-i18n="highlights.items.2">Hoi An Old Town</span>
                 </button>
             </div>
@@ -245,7 +233,7 @@
                                     Approximately 1 hour</li>
                             </ul>
                         </div>
-                        <figure class="item-hightlight"><img src="assets/img/day-1.webp" alt="Hanoi skyline"
+                        <figure class="item-hightlight"><img src="assets/img/day-1.jpg" alt="Hanoi skyline"
                                 loading="lazy" data-i18n-attr="alt:journey.days.0.imageAlt">
                             <figcaption class="card-label" data-i18n="journey.days.0.place">Hanoi</figcaption>
                         </figure>
@@ -308,7 +296,7 @@
                                 </div>
                             </div>
                         </div>
-                        <figure class="item-hightlight"><img src="assets/img/day-2.webp" alt="Hanoi Train Street"
+                        <figure class="item-hightlight"><img src="assets/img/day-2.jpg" alt="Hanoi Train Street"
                                 loading="lazy" data-i18n-attr="alt:journey.days.1.imageAlt">
                             <figcaption class="card-label" data-i18n="journey.days.1.place">Hanoi</figcaption>
                         </figure>
@@ -362,7 +350,7 @@
                                         src="assets/svg/icon-time.svg" alt="">Transfer time: Approximately 3 hours</li>
                             </ul>
                         </div>
-                        <figure class="item-hightlight"><img src="assets/img/day-3.webp" alt="Ha Long Bay"
+                        <figure class="item-hightlight"><img src="assets/img/day-3.jpg" alt="Ha Long Bay"
                                 loading="lazy" data-i18n-attr="alt:journey.days.2.imageAlt">
                             <figcaption class="card-label" data-i18n="journey.days.2.place">Halong</figcaption>
                         </figure>
@@ -419,7 +407,7 @@
                                 </div>
                             </div>
                         </div>
-                        <figure class="item-hightlight"><img src="assets/img/day-4.webp" alt="Hoi An" loading="lazy"
+                        <figure class="item-hightlight"><img src="assets/img/day-4.jpg" alt="Hoi An" loading="lazy"
                                 data-i18n-attr="alt:journey.days.3.imageAlt">
                             <figcaption class="card-label" data-i18n="journey.days.3.place">Hoi An</figcaption>
                         </figure>
@@ -466,7 +454,7 @@
                                     in total</li>
                             </ul>
                         </div>
-                        <figure class="item-hightlight"><img src="assets/img/day-5.webp" alt="Da Nang" loading="lazy"
+                        <figure class="item-hightlight"><img src="assets/img/day-5.jpg" alt="Da Nang" loading="lazy"
                                 data-i18n-attr="alt:journey.days.4.imageAlt">
                             <figcaption class="card-label" data-i18n="journey.days.4.place">Da Nang</figcaption>
                         </figure>
@@ -513,7 +501,7 @@
                                     in total</li>
                             </ul>
                         </div>
-                        <figure class="item-hightlight"><img src="assets/img/day-6.webp" alt="Cam Thanh village"
+                        <figure class="item-hightlight"><img src="assets/img/day-6.jpg" alt="Cam Thanh village"
                                 loading="lazy" data-i18n-attr="alt:journey.days.5.imageAlt">
                             <figcaption class="card-label" data-i18n="journey.days.5.place">Cam Thanh</figcaption>
                         </figure>
@@ -554,7 +542,7 @@
                                 </div>
                             </div>
                         </div>
-                        <figure class="item-hightlight"><img src="assets/img/day-7.webp" alt="Hoi An beach"
+                        <figure class="item-hightlight"><img src="assets/img/day-7.jpg" alt="Hoi An beach"
                                 loading="lazy" data-i18n-attr="alt:journey.days.6.imageAlt">
                             <figcaption class="card-label" data-i18n="journey.days.6.place">Hoi An</figcaption>
                         </figure>
@@ -583,7 +571,7 @@
                                 <p>End of services. We wish you a pleasant journey home!</p>
                             </div>
                         </div>
-                        <figure class="item-hightlight"><img src="assets/img/day-8.webp" alt="Hanoi" loading="lazy"
+                        <figure class="item-hightlight"><img src="assets/img/day-8.jpg" alt="Hanoi" loading="lazy"
                                 data-i18n-attr="alt:journey.days.7.imageAlt">
                             <figcaption class="card-label" data-i18n="journey.days.7.place">Hanoi</figcaption>
                         </figure>
@@ -601,7 +589,7 @@
                 <button class="item-hotel" type="button" data-hotel="hanoi" aria-haspopup="dialog">
                     <span class="item-hotel__city" data-i18n="hotels.items.hanoi.city"><img loading="lazy"
                             decoding="async" src="assets/svg/icon-pin.svg" width="24" height="24" alt="">Hanoi</span>
-                    <span class="item-hotel__img"><img src="assets/img/hotel-1.webp" alt="Hong Ngoc Dynastie Hotel room"
+                    <span class="item-hotel__img"><img src="assets/img/hotel-1.jpg" alt="Hong Ngoc Dynastie Hotel room"
                             loading="lazy"></span>
                     <span class="item-hotel__name" data-i18n="hotels.items.hanoi.name">Hong Ngoc Dynastie Hotel <span
                             class="stars" aria-label="3 stars"><img loading="lazy" decoding="async"
@@ -613,7 +601,7 @@
                 <button class="item-hotel" type="button" data-hotel="halong" aria-haspopup="dialog">
                     <span class="item-hotel__city" data-i18n="hotels.items.halong.city"><img loading="lazy"
                             decoding="async" src="assets/svg/icon-pin.svg" width="24" height="24" alt="">Ha Long</span>
-                    <span class="item-hotel__img"><img src="assets/img/hotel-2.webp" alt="Swan Cruise"
+                    <span class="item-hotel__img"><img src="assets/img/hotel-2.jpg" alt="Swan Cruise"
                             loading="lazy"></span>
                     <span class="item-hotel__name" data-i18n="hotels.items.halong.name">Swan Cruise <span class="stars"
                             aria-label="3 stars"><img loading="lazy" decoding="async" src="assets/svg/star.svg"
@@ -624,7 +612,7 @@
                 <button class="item-hotel" type="button" data-hotel="hoian" aria-haspopup="dialog">
                     <span class="item-hotel__city" data-i18n="hotels.items.hoian.city"><img loading="lazy"
                             decoding="async" src="assets/svg/icon-pin.svg" width="24" height="24" alt="">Hoi An</span>
-                    <span class="item-hotel__img"><img src="assets/img/hotel-3.webp" alt="Vinh Hung Old Town room"
+                    <span class="item-hotel__img"><img src="assets/img/hotel-3.jpg" alt="Vinh Hung Old Town room"
                             loading="lazy"></span>
                     <span class="item-hotel__name" data-i18n="hotels.items.hoian.name">Vinh Hung Old Town <span
                             class="stars" aria-label="3 stars"><img loading="lazy" decoding="async"
@@ -737,9 +725,7 @@
 
                 <div class="why__video">
                     <div class="why__media">
-                        <img src="assets/img/video-thumb.webp"
-                            srcset="assets/img/video-thumb-640.webp 640w, assets/img/video-thumb.webp 1280w"
-                            sizes="(max-width: 1100px) 100vw, 800px" width="1280" height="720"
+                        <img src="assets/img/video-thumb.jpg" width="1280" height="720"
                             alt="Private Vietnam Tours &amp; Tailor-Made Travel – Tropicana Travel" loading="lazy">
                         <button class="play-btn" type="button" aria-label="Play video"
                             data-video="https://youtu.be/NKCAoOqvpJg" data-i18n-attr="aria-label:common.playVideo">
@@ -802,7 +788,7 @@
                 <div class="slider-testimonial" id="testimonialSlider">
                     <div class="slider-testimonial__track" id="testimonialTrack">
                         <article class="review-card">
-                            <div class="review-card__img"><img src="assets/img/review-1.webp" alt="" loading="lazy"><img
+                            <div class="review-card__img"><img src="assets/img/review-1.jpg" alt="" loading="lazy"><img
                                     loading="lazy" decoding="async" class="review-card__badge"
                                     src="assets/svg/badge-tripadvisor-1.svg" width="35" height="46"
                                     alt="Tripadvisor Best of the Best 2025"></div>
@@ -824,7 +810,7 @@
                             </div>
                         </article>
                         <article class="review-card">
-                            <div class="review-card__img"><img src="assets/img/review-1.webp" alt="" loading="lazy"><img
+                            <div class="review-card__img"><img src="assets/img/review-1.jpg" alt="" loading="lazy"><img
                                     loading="lazy" decoding="async" class="review-card__badge"
                                     src="assets/svg/badge-tripadvisor-2.svg" width="35" height="46"
                                     alt="Tripadvisor Best of the Best 2025"></div>
@@ -844,7 +830,7 @@
                             </div>
                         </article>
                         <article class="review-card">
-                            <div class="review-card__img"><img src="assets/img/review-2.webp" alt="" loading="lazy"><img
+                            <div class="review-card__img"><img src="assets/img/review-2.jpg" alt="" loading="lazy"><img
                                     loading="lazy" decoding="async" class="review-card__badge"
                                     src="assets/svg/badge-tripadvisor-2.svg" width="35" height="46"
                                     alt="Tripadvisor Best of the Best 2025"></div>
@@ -864,7 +850,7 @@
                             </div>
                         </article>
                         <article class="review-card">
-                            <div class="review-card__img"><img src="assets/img/review-1.webp" alt="" loading="lazy"><img
+                            <div class="review-card__img"><img src="assets/img/review-1.jpg" alt="" loading="lazy"><img
                                     loading="lazy" decoding="async" class="review-card__badge"
                                     src="assets/svg/badge-tripadvisor-3.svg" width="35" height="46"
                                     alt="Tripadvisor Best of the Best 2025"></div>
@@ -884,7 +870,7 @@
                             </div>
                         </article>
                         <article class="review-card">
-                            <div class="review-card__img"><img src="assets/img/review-1.webp" alt="" loading="lazy"><img
+                            <div class="review-card__img"><img src="assets/img/review-1.jpg" alt="" loading="lazy"><img
                                     loading="lazy" decoding="async" class="review-card__badge"
                                     src="assets/svg/badge-tripadvisor-3.svg" width="35" height="46"
                                     alt="Tripadvisor Best of the Best 2025"></div>
@@ -906,7 +892,7 @@
                             </div>
                         </article>
                         <article class="review-card">
-                            <div class="review-card__img"><img src="assets/img/review-1.webp" alt="" loading="lazy"><img
+                            <div class="review-card__img"><img src="assets/img/review-1.jpg" alt="" loading="lazy"><img
                                     loading="lazy" decoding="async" class="review-card__badge"
                                     src="assets/svg/badge-tripadvisor-3.svg" width="35" height="46"
                                     alt="Tripadvisor Best of the Best 2025"></div>
@@ -945,7 +931,7 @@
 
         <!-- ============ ENQUIRY (plan animation zoom in) ============ -->
         <section class="enquire" id="enquire">
-            <div class="enquire__bg" aria-hidden="true"><img src="assets/img/plane-bg.webp" alt="" loading="lazy"></div>
+            <div class="enquire__bg" aria-hidden="true"><img src="assets/img/plane-bg.jpg" alt="" loading="lazy"></div>
             <div class="enquire__inner">
                 <div class="enquire__head">
                     <h2 class="section-title c-white" data-i18n="enquire.title">SEND YOUR REQUEST NOW</h2>
@@ -1382,9 +1368,9 @@
 
     <script src="assets/js/vendor/gsap.min.js" defer></script>
     <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
-    <script src="assets/js/svg-data.js?v=20261221c" defer></script>
-    <script src="assets/js/i18n.js?v=20261221c" defer></script>
-    <script src="assets/js/main.js?v=20261221c" defer></script>
+    <script src="assets/js/svg-data.js?v=20261221d" defer></script>
+    <script src="assets/js/i18n.js?v=20261221d" defer></script>
+    <script src="assets/js/main.js?v=20261221d" defer></script>
 </body>
 
 </html>
