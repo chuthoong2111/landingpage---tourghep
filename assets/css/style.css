@@ -636,9 +636,15 @@ ol {
   gap: 52px;
   min-width: 0;
 }
+.intro__left {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
 .intro__media {
   position: relative;
-  aspect-ratio: 877.893 / 585.983;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
 }
 .intro__media::after {
@@ -874,6 +880,7 @@ ol {
   font-style: italic;
 }
 .intro__facts {
+  margin-top: 2rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -2990,7 +2997,7 @@ ol {
     align-items: start;
     gap: clamp(40px, 4vw, 72px);
   }
-  .intro__media {
+  .intro__left {
     position: sticky;
     top: calc(var(--header-h, 90px) + 24px);
   }
@@ -2998,9 +3005,6 @@ ol {
     align-items: flex-start;
     gap: 28px;
     text-align: left;
-  }
-  .intro__facts {
-    justify-content: flex-start;
   }
   .intro__coin-track {
     opacity: 0.35;
