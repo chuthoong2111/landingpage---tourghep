@@ -28,7 +28,6 @@
     "awards": "Awards"
   },
   "intro": {
-    "kicker": "8 Days, One Unforgettable Journey",
     "title": "Discover the very best of Vietnam in just 8 days!",
     "priceLabel": "ONLY FROM",
     "priceValue": "AUD 830 / person",
@@ -42,12 +41,13 @@
     "items": [
       "Discover Hanoi",
       "Cruise in Bai Tu Long Bay",
-      "Hoi An Old Town",
-      "Mekong Delta"
+      "Hoi An Old Town"
     ]
   },
   "journey": {
     "title": "8-DAY VIETNAM JOURNEY",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
     "mapLabel": "Itinerary map: Hanoi, Ha Long Bay, Da Nang, Hoi An",
     "days": [
       {

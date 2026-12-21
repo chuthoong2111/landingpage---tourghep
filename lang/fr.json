@@ -34,7 +34,6 @@
     "awards": "Distinctions"
   },
   "intro": {
-    "kicker": "8 jours, un voyage inoubliable",
     "title": "Découvrez le meilleur du Vietnam en seulement 8 jours !",
     "priceLabel": "À PARTIR DE",
     "priceValue": "830 AUD / personne",
@@ -52,12 +51,13 @@
     "items": [
       "Découvrir Hanoï",
       "Croisière dans la baie de Bai Tu Long",
-      "Vieille ville de Hoi An",
-      "Delta du Mékong"
+      "Vieille ville de Hoi An"
     ]
   },
   "journey": {
     "title": "VOYAGE DE 8 JOURS AU VIETNAM",
+    "expandAll": "Tout déplier",
+    "collapseAll": "Tout replier",
     "mapLabel": "Carte de l’itinéraire : Hanoï, baie d’Ha Long, Da Nang, Hoi An",
     "days": [
       {

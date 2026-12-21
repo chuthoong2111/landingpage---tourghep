@@ -25,7 +25,7 @@
         <link rel="stylesheet"
             href="https://fonts.googleapis.com/css2?family=Inter&family=Kanit:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Roboto:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap">
     </noscript>
-    <link rel="stylesheet" href="assets/css/style.css?v=20261219f">
+    <link rel="stylesheet" href="assets/css/style.css?v=20261221b">
 </head>
 
 <body class="is-loading">
@@ -98,7 +98,7 @@
             </div>
         </section>
 
-        <!-- ============ INTRO (line-img-one / line-img-two) ============ -->
+        <!-- ============ INTRO (video left / text right) ============ -->
         <section class="intro">
             <!-- layer: svg-animation 3d (decorative coin) -->
             <div class="intro__coin-track" aria-hidden="true">
@@ -106,15 +106,6 @@
             </div>
 
             <div class="container intro__grid">
-                <div class="line-img line-img-one" aria-hidden="true">
-                    <figure class="img-item"><img src="assets/img/l1-a-sq.webp" width="480" height="480"
-                            decoding="async" alt="" loading="lazy"></figure>
-                    <figure class="img-item"><img src="assets/img/l1-b-sq.webp" width="480" height="480"
-                            decoding="async" alt="" loading="lazy"></figure>
-                    <figure class="img-item"><img src="assets/img/l1-c-sq.webp" width="480" height="480"
-                            decoding="async" alt="" loading="lazy"></figure>
-                </div>
-
                 <div class="intro__main">
                     <div class="intro__media">
                         <img src="assets/img/video-thumb.webp"
@@ -129,7 +120,6 @@
                     </div>
 
                     <div class="intro__content">
-                        <p class="intro__kicker" data-i18n="intro.kicker">8 Days, One Unforgettable Journey</p>
                         <h2 class="intro__title" data-i18n="intro.title">Discover the very best of Vietnam in just 8
                             days!</h2>
                         <div class="price-pill">
@@ -167,15 +157,6 @@
                         </ul>
                     </div>
                 </div>
-
-                <div class="line-img line-img-two" aria-hidden="true">
-                    <figure class="img-item"><img src="assets/img/l2-a-sq.webp" width="480" height="480"
-                            decoding="async" alt="" loading="lazy"></figure>
-                    <figure class="img-item"><img src="assets/img/l2-b-sq.webp" width="480" height="480"
-                            decoding="async" alt="" loading="lazy"></figure>
-                    <figure class="img-item"><img src="assets/img/l2-d-sq.webp" width="480" height="480"
-                            decoding="async" alt="" loading="lazy"></figure>
-                </div>
             </div>
         </section>
 
@@ -187,36 +168,35 @@
                     data-caption="Discover Hanoi" data-i18n-attr="data-caption:highlights.items.0">
                     <img src="assets/img/gallery-1.webp"
                         srcset="assets/img/gallery-1-420.webp 420w, assets/img/gallery-1.webp 720w"
-                        sizes="(max-width: 1100px) 72vw, 25vw" alt="" loading="lazy">
+                        sizes="(max-width: 768px) 100vw, 33vw" alt="" loading="lazy">
                     <span class="card-label" data-i18n="highlights.items.0">Discover Hanoi</span>
                 </button>
                 <button class="gallery-card" type="button" data-full="assets/img/gallery-2-full.webp"
                     data-caption="Cruise in Bai Tu Long Bay" data-i18n-attr="data-caption:highlights.items.1">
                     <img src="assets/img/gallery-2.webp"
                         srcset="assets/img/gallery-2-420.webp 420w, assets/img/gallery-2.webp 720w"
-                        sizes="(max-width: 1100px) 72vw, 25vw" alt="" loading="lazy">
+                        sizes="(max-width: 768px) 100vw, 33vw" alt="" loading="lazy">
                     <span class="card-label" data-i18n="highlights.items.1">Cruise in Bai Tu Long Bay</span>
                 </button>
                 <button class="gallery-card" type="button" data-full="assets/img/gallery-3-full.webp"
                     data-caption="Hoi An Old Town" data-i18n-attr="data-caption:highlights.items.2">
                     <img src="assets/img/gallery-3.webp"
                         srcset="assets/img/gallery-3-420.webp 420w, assets/img/gallery-3.webp 720w"
-                        sizes="(max-width: 1100px) 72vw, 25vw" alt="" loading="lazy">
+                        sizes="(max-width: 768px) 100vw, 33vw" alt="" loading="lazy">
                     <span class="card-label" data-i18n="highlights.items.2">Hoi An Old Town</span>
-                </button>
-                <button class="gallery-card" type="button" data-full="assets/img/gallery-4-full.webp"
-                    data-caption="Mekong Delta" data-i18n-attr="data-caption:highlights.items.3">
-                    <img src="assets/img/gallery-4.webp"
-                        srcset="assets/img/gallery-4-420.webp 420w, assets/img/gallery-4.webp 720w"
-                        sizes="(max-width: 1100px) 72vw, 25vw" alt="" loading="lazy">
-                    <span class="card-label" data-i18n="highlights.items.3">Mekong Delta</span>
                 </button>
             </div>
         </section>
 
         <!-- ============ 8-DAY JOURNEY (map-animation + detail-tour) ============ -->
         <section class="journey" id="itinerary">
-            <h2 class="section-title c-sky" data-i18n="journey.title">8-DAY VIETNAM JOURNEY</h2>
+            <div class="journey__head" id="journeyHead">
+                <h2 class="section-title c-sky" data-i18n="journey.title">8-DAY VIETNAM JOURNEY</h2>
+                <button class="journey__toggle-all" id="btnToggleDays" type="button" aria-expanded="false">
+                    <span class="journey__toggle-label" data-i18n="journey.expandAll">Expand all</span>
+                    <span class="item-day__chev" aria-hidden="true"></span>
+                </button>
+            </div>
             <div class="journey__grid">
                 <div class="map-animation" id="mapAnimation">
                     <div class="map-animation__sticky">
@@ -240,9 +220,15 @@
                 <div class="detail-tour" id="detailTour">
                     <!-- Day 1 -->
                     <article class="item-day" data-day="1">
+                        <h3 class="item-day__title">
+                            <button class="item-day__toggle" type="button" aria-expanded="false" aria-controls="day-1-panel">
+                                <span data-i18n="journey.days.0.title">Day 01. Arrival in Hanoi (-)</span>
+                                <span class="item-day__chev" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="item-day__panel" id="day-1-panel" inert>
+                        <div class="item-day__inner">
                         <div class="item-day__body">
-                            <h3 class="item-day__title" data-i18n="journey.days.0.title">Day 01. Arrival in Hanoi (-)
-                            </h3>
                             <div class="item-day__text" data-i18n-html="journey.days.0.text">
                                 <p>Upon arrival in Hanoi, your guide and driver will warmly welcome you at the airport
                                     and transfer you to your hotel for check-in (available from 14:00 onwards).</p>
@@ -261,13 +247,21 @@
                                 loading="lazy" data-i18n-attr="alt:journey.days.0.imageAlt">
                             <figcaption class="card-label" data-i18n="journey.days.0.place">Hanoi</figcaption>
                         </figure>
+                        </div>
+                        </div>
                     </article>
 
                     <!-- Day 2 -->
                     <article class="item-day" data-day="2">
+                        <h3 class="item-day__title">
+                            <button class="item-day__toggle" type="button" aria-expanded="false" aria-controls="day-2-panel">
+                                <span data-i18n="journey.days.1.title">Day 02. Hanoi City Tour (B)</span>
+                                <span class="item-day__chev" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="item-day__panel" id="day-2-panel" inert>
+                        <div class="item-day__inner">
                         <div class="item-day__body">
-                            <h3 class="item-day__title" data-i18n="journey.days.1.title">Day 02. Hanoi City Tour (B)
-                            </h3>
                             <div class="item-day__text" data-i18n-html="journey.days.1.text">
                                 <p>After breakfast, begin exploring Vietnam's vibrant capital city.</p>
                                 <p>First, visit the famous Hanoi Train Street, a unique railway street running through
@@ -316,13 +310,21 @@
                                 loading="lazy" data-i18n-attr="alt:journey.days.1.imageAlt">
                             <figcaption class="card-label" data-i18n="journey.days.1.place">Hanoi</figcaption>
                         </figure>
+                        </div>
+                        </div>
                     </article>
 
                     <!-- Day 3 -->
                     <article class="item-day" data-day="3">
+                        <h3 class="item-day__title">
+                            <button class="item-day__toggle" type="button" aria-expanded="false" aria-controls="day-3-panel">
+                                <span data-i18n="journey.days.2.title">Day 03. Hanoi - Ha Long - Bai Tu Long Bay (B, L, D)</span>
+                                <span class="item-day__chev" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="item-day__panel" id="day-3-panel" inert>
+                        <div class="item-day__inner">
                         <div class="item-day__body">
-                            <h3 class="item-day__title" data-i18n="journey.days.2.title">Day 03. Hanoi - Ha Long - Bai
-                                Tu Long Bay (B, L, D)</h3>
                             <div class="item-day__text" data-i18n-html="journey.days.2.text">
                                 <p>Travel through beautiful rice fields and traditional rural villages on the way to the
                                     legendary Bai Tu Long Bay.</p>
@@ -362,13 +364,21 @@
                                 loading="lazy" data-i18n-attr="alt:journey.days.2.imageAlt">
                             <figcaption class="card-label" data-i18n="journey.days.2.place">Halong</figcaption>
                         </figure>
+                        </div>
+                        </div>
                     </article>
 
                     <!-- Day 4 -->
                     <article class="item-day" data-day="4">
+                        <h3 class="item-day__title">
+                            <button class="item-day__toggle" type="button" aria-expanded="false" aria-controls="day-4-panel">
+                                <span data-i18n="journey.days.3.title">Day 04. Bai Tu Long Bay - Hanoi - Flight to Danang - Hoi An (B)</span>
+                                <span class="item-day__chev" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="item-day__panel" id="day-4-panel" inert>
+                        <div class="item-day__inner">
                         <div class="item-day__body">
-                            <h3 class="item-day__title" data-i18n="journey.days.3.title">Day 04. Bai Tu Long Bay - Hanoi
-                                - Flight to Danang - Hoi An (B)</h3>
                             <div class="item-day__text" data-i18n-html="journey.days.3.text">
                                 <p>Swan Cruise Morning Program</p>
                                 <p>06:30: Enjoy a Tai Chi session on the sundeck at sunrise, or simply admire the
@@ -411,13 +421,21 @@
                                 data-i18n-attr="alt:journey.days.3.imageAlt">
                             <figcaption class="card-label" data-i18n="journey.days.3.place">Hoi An</figcaption>
                         </figure>
+                        </div>
+                        </div>
                     </article>
 
                     <!-- Day 5 -->
                     <article class="item-day" data-day="5">
+                        <h3 class="item-day__title">
+                            <button class="item-day__toggle" type="button" aria-expanded="false" aria-controls="day-5-panel">
+                                <span data-i18n="journey.days.4.title">Day 05. Hoi An - Danang - Bana Hills - Hoi An (B)</span>
+                                <span class="item-day__chev" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="item-day__panel" id="day-5-panel" inert>
+                        <div class="item-day__inner">
                         <div class="item-day__body">
-                            <h3 class="item-day__title" data-i18n="journey.days.4.title">Day 05. Hoi An - Danang - Bana
-                                Hills - Hoi An (B)</h3>
                             <div class="item-day__text" data-i18n-html="journey.days.4.text">
                                 <p>After breakfast, depart Hoi An for a full-day excursion to Ba Na Hills, one of
                                     Central Vietnam's most famous mountain resorts.</p>
@@ -450,13 +468,21 @@
                                 data-i18n-attr="alt:journey.days.4.imageAlt">
                             <figcaption class="card-label" data-i18n="journey.days.4.place">Da Nang</figcaption>
                         </figure>
+                        </div>
+                        </div>
                     </article>
 
                     <!-- Day 6 -->
                     <article class="item-day" data-day="6">
+                        <h3 class="item-day__title">
+                            <button class="item-day__toggle" type="button" aria-expanded="false" aria-controls="day-6-panel">
+                                <span data-i18n="journey.days.5.title">Day 06. Hoi An - Ancient town - Cam Thanh village - Hoi An (B)</span>
+                                <span class="item-day__chev" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="item-day__panel" id="day-6-panel" inert>
+                        <div class="item-day__inner">
                         <div class="item-day__body">
-                            <h3 class="item-day__title" data-i18n="journey.days.5.title">Day 06. Hoi An - Ancient town -
-                                Cam Thanh village - Hoi An (B)</h3>
                             <div class="item-day__text" data-i18n-html="journey.days.5.text">
                                 <p>After breakfast, depart Hoi An for a full-day excursion to Ba Na Hills, one of
                                     Central Vietnam's most famous mountain resorts.</p>
@@ -489,13 +515,21 @@
                                 loading="lazy" data-i18n-attr="alt:journey.days.5.imageAlt">
                             <figcaption class="card-label" data-i18n="journey.days.5.place">Cam Thanh</figcaption>
                         </figure>
+                        </div>
+                        </div>
                     </article>
 
                     <!-- Day 7 -->
                     <article class="item-day" data-day="7">
+                        <h3 class="item-day__title">
+                            <button class="item-day__toggle" type="button" aria-expanded="false" aria-controls="day-7-panel">
+                                <span data-i18n="journey.days.6.title">Day 07. Free Day in Hoi An (B)</span>
+                                <span class="item-day__chev" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="item-day__panel" id="day-7-panel" inert>
+                        <div class="item-day__inner">
                         <div class="item-day__body">
-                            <h3 class="item-day__title" data-i18n="journey.days.6.title">Day 07. Free Day in Hoi An (B)
-                            </h3>
                             <div class="item-day__text" data-i18n-html="journey.days.6.text">
                                 <p>Services: No Guide or Driver</p>
                                 <p>After breakfast at the hotel, enjoy a free day to explore Hoi An at your own pace or
@@ -522,13 +556,21 @@
                                 loading="lazy" data-i18n-attr="alt:journey.days.6.imageAlt">
                             <figcaption class="card-label" data-i18n="journey.days.6.place">Hoi An</figcaption>
                         </figure>
+                        </div>
+                        </div>
                     </article>
 
                     <!-- Day 8 -->
                     <article class="item-day" data-day="8">
+                        <h3 class="item-day__title">
+                            <button class="item-day__toggle" type="button" aria-expanded="false" aria-controls="day-8-panel">
+                                <span data-i18n="journey.days.7.title">Day 08. Hoi An - Da Nang - Flight to Hanoi - Departure (B)</span>
+                                <span class="item-day__chev" aria-hidden="true"></span>
+                            </button>
+                        </h3>
+                        <div class="item-day__panel" id="day-8-panel" inert>
+                        <div class="item-day__inner">
                         <div class="item-day__body">
-                            <h3 class="item-day__title" data-i18n="journey.days.7.title">Day 08. Hoi An - Da Nang -
-                                Flight to Hanoi - Departure (B)</h3>
                             <div class="item-day__text" data-i18n-html="journey.days.7.text">
                                 <p>After breakfast at the hotel, enjoy some free time at leisure. No guide or driver
                                     services are included during this period.</p>
@@ -543,6 +585,8 @@
                                 data-i18n-attr="alt:journey.days.7.imageAlt">
                             <figcaption class="card-label" data-i18n="journey.days.7.place">Hanoi</figcaption>
                         </figure>
+                        </div>
+                        </div>
                     </article>
                 </div>
             </div>
@@ -1336,9 +1380,9 @@
 
     <script src="assets/js/vendor/gsap.min.js" defer></script>
     <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
-    <script src="assets/js/svg-data.js?v=20261219f" defer></script>
-    <script src="assets/js/i18n.js?v=20261219f" defer></script>
-    <script src="assets/js/main.js?v=20261219f" defer></script>
+    <script src="assets/js/svg-data.js?v=20261221b" defer></script>
+    <script src="assets/js/i18n.js?v=20261221b" defer></script>
+    <script src="assets/js/main.js?v=20261221b" defer></script>
 </body>
 
 </html>

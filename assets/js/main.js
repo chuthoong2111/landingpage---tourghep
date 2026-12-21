@@ -155,75 +155,6 @@
         return;
     }
 
-    /* =====================================================
-       5. line-img-one / line-img-two – sequential reveal on scroll
-       ===================================================== */
-    const mm = gsap.matchMedia();
-    const colOne = $$('.line-img-one .img-item');
-    const colTwo = $$('.line-img-two .img-item');
-    // order: L1, R1, L2, R2, L3, R3
-    const sequence = [];
-    for (let i = 0; i < Math.max(colOne.length, colTwo.length); i++) {
-        if (colOne[i]) sequence.push(colOne[i]);
-        if (colTwo[i]) sequence.push(colTwo[i]);
-    }
-
-    // every image gets its own entry: side, rotation direction, pivot and clip direction
-    const ENTRIES = [
-        { x: -90, y: 60, rotation: -18, origin: '0% 100%', clip: 'inset(0% 100% 0% 0%)' },   // L1  ↺ from left
-        { x: 90, y: 60, rotation: 18, origin: '100% 100%', clip: 'inset(0% 0% 0% 100%)' },   // R1  ↻ from right
-        { x: -40, y: 140, rotation: 14, origin: '100% 0%', clip: 'inset(100% 0% 0% 0%)' },   // L2  ↻ from below
-        { x: 40, y: -100, rotation: -14, origin: '0% 0%', clip: 'inset(0% 0% 100% 0%)' },    // R2  ↺ from above
-        { x: -110, y: 0, rotation: 24, rotationY: -40, origin: '50% 50%', clip: 'inset(0% 0% 0% 100%)' }, // L3 spin-in
-        { x: 110, y: 80, rotation: -24, rotationY: 40, origin: '50% 50%', clip: 'inset(0% 100% 0% 0%)' }  // R3 spin-in
-    ];
-    const revealFrom = (el, i) => {
-        const e = ENTRIES[i % ENTRIES.length];
-        return {
-            autoAlpha: 0,
-            x: e.x,
-            y: e.y,
-            rotation: e.rotation,
-            rotationY: e.rotationY || 0,
-            transformOrigin: e.origin,
-            scale: 0.8,
-            clipPath: e.clip
-        };
-    };
-    // resting tilt of each image (order L1, R1, L2, R2, L3, R3) – they stay at different angles
-    const TILTS = [-6, 5, 4, -7, -3, 6];
-    const revealTo = (i) => ({ autoAlpha: 1, x: 0, y: 0, rotation: TILTS[i % TILTS.length], rotationY: 0, scale: 1, clipPath: 'inset(0% 0% 0% 0%)', ease: 'power3.out', force3D: 'auto' });
-
-    mm.add('(min-width: 1101px)', () => {
-        // every image – the first one too – appears one after another as you scroll.
-        // The grid already overlaps the hero, so the timeline starts at the very first scroll pixel when it is in view.
-        sequence.forEach((el, i) => gsap.set(el, revealFrom(el, i)));
-        const grid = $('.intro__grid');
-        const tl = gsap.timeline({
-            scrollTrigger: {
-                trigger: grid,
-                start: () => Math.max(0, grid.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.9),
-                end: 'bottom 75%',
-                scrub: 1,
-                invalidateOnRefresh: true
-            }
-        });
-        sequence.forEach((el, i) => tl.to(el, { ...revealTo(i), duration: 1 }, i * 0.6));
-
-        // subtle parallax between the two columns
-        gsap.to('.line-img-one', { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.intro', start: 'top bottom', end: 'bottom top', scrub: true } });
-        gsap.to('.line-img-two', { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.intro', start: 'top bottom', end: 'bottom top', scrub: true } });
-    });
-
-    mm.add('(max-width: 1100px)', () => {
-        sequence.forEach((el, i) => gsap.set(el, revealFrom(el, i)));
-        ScrollTrigger.batch(sequence, {
-            start: 'top 90%',
-            once: true,
-            onEnter: (batch) => batch.forEach((el, k) => gsap.to(el, { ...revealTo(sequence.indexOf(el)), duration: 0.9, delay: k * 0.15 }))
-        });
-    });
-
     /* decorative coin in intro (svg-animation 3d) */
     const introCoinSvg = $('.intro__coin svg');
     if (introCoinSvg) {
@@ -412,7 +343,8 @@
             s.style.cursor = 'pointer';
             s.addEventListener('click', () => {
                 if (!days[i]) return;
-                const offset = (header.offsetHeight || 0) + (window.innerWidth <= 900 ? $('#mapSteps').offsetHeight + 12 : 24);
+                $('.journey').dispatchEvent(new CustomEvent('day:open', { detail: i }));
+                const offset = (header.offsetHeight || 0) + ($('#journeyHead') ? $('#journeyHead').offsetHeight : 0) + (window.innerWidth <= 900 ? $('#mapSteps').offsetHeight + 12 : 24);
                 window.scrollTo({ top: days[i].getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
             });
         });
@@ -528,18 +460,78 @@
        ===================================================== */
     function initNonGsap() {
         initCommon();
-        // static mode: keep the images tilted at their resting angles
-        const tilts = [-6, 5, 4, -7, -3, 6];
-        const one = $$('.line-img-one .img-item'), two = $$('.line-img-two .img-item');
-        one.forEach((el, i) => { el.style.rotate = tilts[i * 2] + 'deg'; });
-        two.forEach((el, i) => { el.style.rotate = tilts[i * 2 + 1] + 'deg'; });
     }
 
     function initCommon() {
+        initDays();
         initLightbox();
         initHotelModal();
         initReviewModal();
         initVideo();
+    }
+
+    /* ---------- journey: collapsible days + sticky title ---------- */
+    function initDays() {
+        const days = $$('.item-day');
+        const head = $('#journeyHead');
+        const btnAll = $('#btnToggleDays');
+        const section = $('.journey');
+        if (!days.length) return;
+
+        const refresh = () => { if (window.ScrollTrigger) ScrollTrigger.refresh(); };
+        let refreshTimer;
+        const refreshLater = () => { clearTimeout(refreshTimer); refreshTimer = setTimeout(refresh, 480); };
+
+        const setAllLabel = () => {
+            if (!btnAll) return;
+            const allOpen = days.every((d) => d.classList.contains('is-open'));
+            const label = $('.journey__toggle-label', btnAll);
+            const key = allOpen ? 'journey.collapseAll' : 'journey.expandAll';
+            label.setAttribute('data-i18n', key);
+            label.textContent = t(key, allOpen ? 'Collapse all' : 'Expand all');
+            btnAll.setAttribute('aria-expanded', String(allOpen));
+        };
+        const setOpen = (day, open) => {
+            day.classList.toggle('is-open', open);
+            $('.item-day__toggle', day).setAttribute('aria-expanded', String(open));
+            $('.item-day__panel', day).inert = !open;
+        };
+
+        days.forEach((day) => {
+            $('.item-day__toggle', day).addEventListener('click', () => {
+                setOpen(day, !day.classList.contains('is-open'));
+                setAllLabel();
+                refreshLater();
+            });
+        });
+        if (btnAll) btnAll.addEventListener('click', () => {
+            const open = !days.every((d) => d.classList.contains('is-open'));
+            days.forEach((d) => setOpen(d, open));
+            setAllLabel();
+            refreshLater();
+        });
+        if (window.I18N) window.I18N.onChange(setAllLabel);
+
+        // let other code open a day (map step click)
+        section.addEventListener('day:open', (e) => {
+            const day = days[e.detail];
+            if (day && !day.classList.contains('is-open')) { setOpen(day, true); setAllLabel(); refreshLater(); }
+        });
+
+        // sticky title: expose its height (map / day steps stick below it) + shadow once stuck
+        if (head) {
+            const setH = () => section.style.setProperty('--journey-head-h', head.offsetHeight + 'px');
+            setH();
+            if (window.ResizeObserver) new ResizeObserver(setH).observe(head);
+            else window.addEventListener('resize', setH);
+            const onScroll = () => {
+                const top = parseFloat(getComputedStyle(head).top) || 0;
+                const r = head.getBoundingClientRect();
+                head.classList.toggle('is-stuck', r.top <= top + 1 && section.getBoundingClientRect().bottom > r.bottom + 1);
+            };
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+        }
     }
 
     /* ---------- galeries-img lightbox ---------- */
