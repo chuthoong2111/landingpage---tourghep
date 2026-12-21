@@ -6,13 +6,7 @@
     "description": "Discover the very best of Vietnam in just 8 days – private tour from AUD 830 / person. Hanoi, Bai Tu Long Bay, Da Nang, Hoi An."
   },
   "nav": {
-    "items": [
-      "Overview",
-      "Itinerary",
-      "Why Us",
-      "Testimonial",
-      "Tour Price"
-    ],
+    "items": ["Overview", "Itinerary", "Why Us", "Testimonial", "Tour Price"],
     "enquire": "ENQUIRE",
     "label": "Main",
     "open": "Open menu",
@@ -40,11 +34,7 @@
     "priceValue": "AUD 830 / person",
     "text": "<p>Designed for travellers with limited time, this private journey brings together Vietnam's most iconic destinations and unforgettable experiences: the vibrant streets of Hanoi, the breathtaking limestone landscapes of Bai Tu Long Bay, the imperial heritage of Hue, and the timeless charm of Hoi An. From spectacular natural scenery to rich cultural heritage, experience the highlights of Vietnam in one carefully designed journey, with the comfort and flexibility of private travel.</p> <p>A complete introduction to Vietnam - less time, more discoveries, all at an attractive price!</p>",
     "note": "<strong>An added advantage:</strong> This itinerary is ideal for travellers who have a round-trip flight to Hanoi, allowing them to explore Vietnam's most iconic destinations in the North and Central regions before returning to Hanoi for their international departure, without the need to arrange a separate international flight from another city.",
-    "facts": [
-      "8 Days/ 7 Nights",
-      "Private tour",
-      "Start & Finish in Hanoi"
-    ],
+    "facts": ["8 Days/ 7 Nights", "Private tour", "Start & Finish in Hanoi"],
     "videoAlt": "Tropicana Travel – Vietnam video"
   },
   "highlights": {
@@ -137,7 +127,7 @@
           "My Son Sanctuary - Half-Day Tour with Private Guide and Vehicle: USD 53/person (based on 2 participants)",
           "My Son Sanctuary - Half-Day Tour with Private Guide and Vehicle: USD 53/person (based on 2 participants)"
         ],
-        "place": "Hanoi",
+        "place": "Hoi An",
         "imageAlt": "Hoi An beach"
       },
       {
@@ -215,11 +205,7 @@
   },
   "price": {
     "title": "TOUR PRICE 2027",
-    "cards": [
-      "2 TRAVELLERS",
-      "4 TRAVELLERS",
-      "6 TRAVELLERS"
-    ],
+    "cards": ["2 TRAVELLERS", "4 TRAVELLERS", "6 TRAVELLERS"],
     "perPerson": "per person",
     "bestValue": "Best value",
     "servicesTitle": "- INCLUDED & EXCLUDED SERVICES -",
@@ -321,12 +307,7 @@
     "year": "Year",
     "month": "Month",
     "destination": "Your destination",
-    "countries": [
-      "Vietnam",
-      "Cambodia",
-      "Laos",
-      "Thailand"
-    ],
+    "countries": ["Vietnam", "Cambodia", "Laos", "Thailand"],
     "destReq": "Please select at least one destination. This field is required.",
     "tip": "<strong>Tip</strong>: For trips under 16 days, we recommend visiting no more than 2 countries to reduce transit time and enjoy each destination more fully.",
     "accommodation": "What type(s) of accommodation would you prefer?",
@@ -344,10 +325,7 @@
     "requestPh": "Please specify here all your comments, requests, or special requirements. Our travel consultants will provide you with a quotation that best meets your wishes.",
     "contact": "Your contact details",
     "fullName": "Your full name",
-    "genders": [
-      "Mr",
-      "Mrs"
-    ],
+    "genders": ["Mr", "Mrs"],
     "fullNamePh": "Your full name",
     "email": "Your email address",
     "emailPh": "Email",
